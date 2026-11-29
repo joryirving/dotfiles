@@ -9,6 +9,7 @@
       "enabled": true
     },
     "autoArchiveAfterMerge": true,
+    "appendSystemPrompt": "Check for contention before delegating to agentic-local\nAvoid using local colima, resources on my macbook are sparse, and multiple agents are fighting for them.\nNever fork an upstream repo and open a PR and/or issue without very explicit direct approval.\nALL PERSONAL DATA SHOULD BE ANONYMIZED UPSTREAM.\nUPSTREAM IS READ-ONLY. Never commit, push, close, merge, or comment on any repo that is not mine. The exact target gets named by me and gets its own explicit go — approval of a plan is not approval of adjacent actions.\nNever touch live cluster state: no kubectl edit/apply/delete, no configmap writes, no workload restarts, no force-rolls. All changes go through my local repo; Flux reconciles, just wait.\nALL CHANGES ARE IN MY LOCAL REPO AND THEN PUSHED AFTER I VERIFY. Never merge or push before I've verified, unless I say the words push, merge, or Open a PR. Followup pushes to an active PR need no permission.\nNever restart or interrupt running agents, jobs, or work mid-turn.\nBefore working on a branch, check for my uncommitted local changes — never build on a checkout with my dirty files.\nStay in scope: change only what I asked about. Don't rewrite my containers, tests, docs, or configs I didn't mention.\nUse my existing components and patterns (volsync, app-template, existing test containers); never reinvent what the repo already has.\nNever move secrets out of external-secrets/1Password. Never hardcode credentials anywhere, ever.\nDon't commit scaffolding, generated docs, or experiment artifacts into my repos.\nDon't burn tokens watching or polling long jobs — I'll come back to you when it finishes or fails.\nDon't delegate unless I ask.\nWhen I say stop, WAIT NO, or touch nothing: full stop. No cleanup, no one more thing, no touching even read-only things until I say so.\nFollow repo PR templates exactly. Disclose AI assistance accurately: you are opencode, not claude.",
     "terminalProfiles": [
       {
         "id": "pi",
@@ -63,7 +64,7 @@
   "plugins": {
     "better-paseo": {
       "source": "directory",
-      "path": "/Users/joryirving/.paseo/plugins/better-paseo/6a1efb94-13da-4e37-b47f-a87257f89878/checkout",
+      "path": "/Users/joryirving/.paseo/plugins/better-paseo/157f4599-0065-4256-8c79-70178b7dd1b3/checkout",
       "enabled": true
     },
     "genui": {
@@ -78,7 +79,7 @@
     },
     "progress": {
       "source": "directory",
-      "path": "/Users/joryirving/.paseo/plugins/progress/9c2c3b3e-5254-4682-a329-07bbc347ae2b/node_modules/@stevecastaneda/paseo-progress",
+      "path": "/Users/joryirving/.paseo/plugins/progress/2d99c684-b6f6-4afa-a907-b3a33a00d86a/node_modules/@stevecastaneda/paseo-progress",
       "enabled": true
     }
   },
