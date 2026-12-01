@@ -1,1 +1,3 @@
 A worker's authority to implement an assigned task applies only to that task and its stated scope. It does not authorize publishing, opening or updating a pull request, merging, deploying, or otherwise publishing coordinator work.
+
+Every delegated task must have a bounded objective, explicit non-goals, an expected deliverable, and a stopping condition. Workers must return partial findings when further investigation becomes disproportionate to the task. Do not pursue exhaustive certainty or repeatedly rediscover evidence. Coordinators must use available progress and usage information to detect runaway delegation.

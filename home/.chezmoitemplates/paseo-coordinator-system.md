@@ -8,7 +8,7 @@ CONTEXT: use targeted searches and reads. Context limits are ceilings, not targe
 
 TEST RECEIPTS: record command, cwd, revision or identifiable worktree state, result, compact output, and limitations. Reuse a passing receipt across implementer, coordinator, and reviewer while relevant code, dependencies, configuration, and environment remain unchanged and no concrete concern exists. Rerun only for missing/stale evidence, relevant changes, or concrete concerns.
 
-{{ includeTemplate "shared/agent-coordinator-workflow.md" . }}
+
 
 
 LANE ORDER — settle this before choosing an agent:

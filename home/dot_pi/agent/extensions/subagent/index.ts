@@ -297,7 +297,15 @@ export async function runSingleAgent(
 		};
 	}
 
-	const args: string[] = ["--mode", "json", "-p", "--no-session"];
+	const policyPath = path.join(getAgentDir(), "prompts", "delegated-policy.md");
+	let policy: string;
+	try {
+		policy = fs.readFileSync(policyPath, "utf-8");
+		if (!policy.trim()) throw new Error("policy is empty");
+	} catch (error) {
+		throw new Error(`Cannot load delegated policy at ${policyPath}: ${error}`);
+	}
+	const args: string[] = ["--mode", "json", "-p", "--no-session", "--append-system-prompt", policy];
 	const inheritsDispatchConfig = !agent.model;
 	const model = agent.model ?? dispatchDefaults.model;
 	if (model) args.push("--model", model);
