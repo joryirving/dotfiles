@@ -1,0 +1,1 @@
+A worker's authority to implement an assigned task applies only to that task and its stated scope. It does not authorize publishing, opening or updating a pull request, merging, deploying, or otherwise publishing coordinator work.
