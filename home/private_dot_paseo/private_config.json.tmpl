@@ -1,0 +1,116 @@
+{
+  "version": 1,
+  "daemon": {
+    "listen": "127.0.0.1:6767",
+    "mcp": {
+      "injectIntoAgents": true
+    },
+    "browserTools": {
+      "enabled": true
+    },
+    "autoArchiveAfterMerge": true,
+    "appendSystemPrompt": {{ includeTemplate "paseo-daemon-system-prompt.md" . | toJson }},
+    "terminalProfiles": [
+      {
+        "id": "pi",
+        "name": "Pi",
+        "command": "pi",
+        "args": [
+          {{ "{{{prompt}}}" | toJson }}
+        ],
+        "icon": "pi"
+      },
+      {
+        "id": "opencode",
+        "name": "OpenCode",
+        "command": "opencode",
+        "args": [
+          {{ "--prompt={{{prompt}}}" | toJson }}
+        ],
+        "icon": "opencode"
+      },
+      {
+        "id": "codex",
+        "name": "Codex",
+        "command": "codex",
+        "args": [
+          {{ "{{{prompt}}}" | toJson }}
+        ],
+        "icon": "codex"
+      },
+      {
+        "id": "claude",
+        "name": "Claude Code",
+        "command": "claude",
+        "args": [
+          {{ "{{{prompt}}}" | toJson }}
+        ],
+        "icon": "claude"
+      }
+    ],
+    "cors": {
+      "allowedOrigins": [
+        "https://app.paseo.sh"
+      ]
+    },
+    "relay": {
+      "enabled": true
+    }
+  },
+  "app": {
+    "baseUrl": "https://app.paseo.sh"
+  },
+  "pluginsEnabled": true,
+  "plugins": {
+    "better-paseo": {
+      "source": "directory",
+      "path": "/Users/joryirving/.paseo/plugins/better-paseo/157f4599-0065-4256-8c79-70178b7dd1b3/checkout",
+      "enabled": true
+    },
+    "genui": {
+      "source": "directory",
+      "path": "/Users/joryirving/.paseo/plugins/genui/7f7168fb-6b06-4490-b374-1eb08150bf7c/node_modules/paseo-plugin-genui",
+      "enabled": true
+    },
+    "host-monitor": {
+      "source": "directory",
+      "path": "/Users/joryirving/.paseo/plugins/host-monitor/ce01f90f-deb0-460b-b3c0-cb5e6cf8d5fb/checkout/plugins/host-monitor",
+      "enabled": true
+    },
+    "progress": {
+      "source": "directory",
+      "path": "/Users/joryirving/.paseo/plugins/progress/1f1a9230-dfb7-4419-8488-85c8393c288e/node_modules/@stevecastaneda/paseo-progress",
+      "enabled": true
+    }
+  },
+  "agents": {
+    "providers": {
+      "claude": {
+        "enabled": false
+      },
+      "copilot": {
+        "enabled": false
+      },
+      "opencode": {
+        "env": {
+          "XDG_STATE_HOME": "/Users/joryirving/.paseo/opencode-state"
+        },
+        "enabled": true
+      },
+      "pi": {
+        "enabled": true
+      },
+      "glm-acp-agent": {
+        "extends": "acp",
+        "label": "GLM Agent",
+        "description": "ACP agent powered by Zhipu AI's GLM Coding Plan models (glm-5.3, glm-5.3-flash, glm-5-turbo, glm-4.7). Supports streaming, tool calls, mid-session model switching, image input via Z.AI Coding Plan Vision MCP, and session load/fork/resume with on-disk persistence.",
+        "command": [
+          "npx",
+          "-y",
+          "glm-acp-agent@1.15.0"
+        ],
+        "env": {}
+      }
+    }
+  }
+}
