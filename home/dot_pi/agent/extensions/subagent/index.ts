@@ -305,7 +305,7 @@ export async function runSingleAgent(
 	} catch (error) {
 		throw new Error(`Cannot load delegated policy at ${policyPath}: ${error}`);
 	}
-	const args: string[] = ["--mode", "json", "-p", "--no-session", "--append-system-prompt", policy];
+	const args: string[] = ["--mode", "json", "-p", "--no-session"];
 	const inheritsDispatchConfig = !agent.model;
 	const model = agent.model ?? dispatchDefaults.model;
 	if (model) args.push("--model", model);
@@ -339,12 +339,11 @@ export async function runSingleAgent(
 	};
 
 	try {
-		if (agent.systemPrompt.trim()) {
-			const tmp = await writePromptToTempFile(agent.name, agent.systemPrompt);
-			tmpPromptDir = tmp.dir;
-			tmpPromptPath = tmp.filePath;
-			args.push("--append-system-prompt", tmpPromptPath);
-		}
+		const prompt = [policy.trimEnd(), agent.systemPrompt.trim()].filter(Boolean).join("\n\n");
+		const tmp = await writePromptToTempFile(agent.name, prompt);
+		tmpPromptDir = tmp.dir;
+		tmpPromptPath = tmp.filePath;
+		args.push("--append-system-prompt", tmpPromptPath);
 
 		// Keep a task beginning with '-' from being parsed as a Pi CLI option.
 		args.push("--", `Task: ${task}`);
