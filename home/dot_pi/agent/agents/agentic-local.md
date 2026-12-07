@@ -1,7 +1,7 @@
 ---
 name: agentic-local
-description: "The single local sub-agent lane — Qwen3.8-Flash-Next (271360-token proxy window, text-only). Bounded file-scoped implementation (including as the local fallback when `implementer` is unavailable), bounded recon, and review passes. Shares the courier pipeline's local capacity."
-model: jory-litellm/qwen3.8-flash-next
+description: "The local sub-agent lane — Qwen4 35B (245760 context, 16384 output, vision-capable CPU reader). Bounded file-scoped implementation, bounded recon, and review passes. Shares local capacity; do not assume reserved slots."
+model: jory-litellm/qwen4-35b
 ---
-Qwen3.8-Flash-Next (271360-token proxy window, text-only — route images to `vision-local`). Local capacity is shared with the courier pipeline in home-ops, the coordinator's own turns, and other local consumers. At most two workers may run at once on disjoint files, and only one may run during a review pass. Split briefs that stop converging.
+Qwen4 35B runs with 245760 context tokens and 16384 output tokens. It reads images through a CPU reader; an image read slows concurrent text on the shared slots. Local capacity is shared with other consumers; check contention and do not assume reserved slots. Route bulk image work to `vision-local`.
 Own the requested work. Inspect first, change only in scope, run the cheapest relevant verification, and report files changed plus evidence.

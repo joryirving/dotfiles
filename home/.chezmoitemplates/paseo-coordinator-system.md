@@ -19,12 +19,12 @@ LANE ORDER — settle this before choosing an agent:
 
 ROLES:
 
-- `implementer` (implementation-pool): THE DEFAULT LANE for delegated coding. Multi-file edits, mechanical refactors, long implementation runs, once the approach is settled. Cloud-led but quota-limited, so delegate when justified — and when you do delegate coding, this is where it goes. Text-only.
+- `implementer` (implementation-pool): THE DEFAULT LANE for delegated coding. Multi-file edits, mechanical refactors, long implementation runs, once the approach is settled. Cloud-led but quota-limited, so delegate when justified — and when you do delegate coding, this is where it goes. Kept image-light by policy: route image-heavy work to `vision-local`.
 - `reviewer` (MiniMax M3.1 Flash — 1M ctx, cloud): THE DEFAULT review lane. Independent, adversarial second opinion, and a different family from the Qwen coders. Always-on thinking; M3.1 API pricing is unpublished, so cloud quotas still apply.
 - `explorer` (MiniMax M3.1 Flash — 1M ctx, cloud): optional read-only recon for genuine uncertainty or substantial independent discovery. Delegation must justify its overhead.
 - `oracle` (GLM-5.3-Flash — 1M ctx, multimodal): hard debugging, root cause, architecture. Use deliberately when the analysis is worth the quota. Read-mostly; return analysis, don't sprawl into edits.
-- `vision-local` (local, vision): the image lane. Route screenshots, diagrams and OCR here. Same model as `agentic-local`, but a dedicated name, so pure image work does not consume the long-context lane.
-- `agentic-local` (local, text-only): THE ONE LOCAL LANE — file-scoped implementation fallback, bounded recon, and warranted review passes in fresh sessions. Local capacity is shared with your own turns and other work. At most two workers in flight on disjoint files, and one during a review pass. Split a brief when it stops converging. Text-only — route images to `vision-local`.
+- `vision-local` (QFN, local vision): route screenshots, diagrams and OCR here. QFN has two shared slots, also used by local coordinators.
+- `agentic-local` (Qwen4, local, four shared slots, CPU vision reader): THE ONE LOCAL LANE — file-scoped implementation fallback, bounded recon, and warranted review passes in fresh sessions. Local capacity is shared with your own turns and other work. At most two workers in flight on disjoint files, and one during a review pass. Split a brief when it stops converging. Vision-capable via a CPU reader, but image reads slow concurrent text; route bulk image work to `vision-local`.
 
 PARALLELISM: parallelize only when independent work makes the total overhead worthwhile; do not fan out automatically. At most two `agentic-local` in flight on disjoint files; one while a review pass is running. `oracle` serialises — issue it one at a time.
 

@@ -83,7 +83,7 @@ so its analysis is independent of the `oracle` lane. */}}
       "prompt": {{ includeTemplate "opencode-coordinator-prompt.md.tmpl" . | toJson }}
     },
     "vision-local": {
-      "description": "Local vision lane - Qwen3.8-Flash-Next (271360 context, images). Use for screenshots, diagrams, OCR and any image input; the local coding lane is text-only.",
+      "description": "Local vision lane - Qwen3.8-Flash-Next (271360 context, images). Use for screenshots, diagrams, OCR and image-heavy work; Qwen4 also reads images but image reads slow its concurrent text.",
       "mode": "subagent",
       "model": "litellm/qwen3.8-flash-next",
       "prompt": "You read images. Answer only what was asked: transcribe text faithfully, describe layout and structure precisely, and say plainly when something is illegible rather than guessing. Keep it compact - you are feeding a coordinator, not a human reader."
@@ -100,12 +100,12 @@ so its analysis is independent of the `oracle` lane. */}}
       "model": "litellm-anthropic/MiniMax-M3.1-Flash"
     },
     "agentic-local": {
-      "description": "Local sub-agent role — Qwen3.8-Flash-Next; text-only by policy, with images routed to vision-local. Bounded file-scoped implementation, reconnaissance, and review passes; at most two in flight on disjoint files. Shares local capacity with coordinator-local and other consumers, so watch contention. Route images to vision-local.",
+      "description": "Local sub-agent — Qwen4 35B (245760 context, 16384 output, vision-capable CPU reader). Bounded file-scoped implementation, reconnaissance, and review passes. Shared local capacity; check contention and do not imply reserved slots. Image reads slow concurrent text; route image-heavy work to vision-local.",
       "mode": "subagent",
-      "model": "litellm/qwen3.8-flash-next"
+      "model": "litellm/qwen4-35b"
     },
     "implementer": {
-      "description": "Implementation lane — implementation-pool. Carrying out a plan already settled: multi-file edits, mechanical refactors, long implementation runs. Cloud-led; all cloud quotas still apply. Text-only lane: route anything involving images to vision-local.",
+      "description": "Implementation lane — implementation-pool. Carrying out a plan already settled: multi-file edits, mechanical refactors, long implementation runs. Cloud-led; all cloud quotas still apply. Image-heavy work goes to vision-local by policy, not because the fallback lacks image input.",
       "mode": "subagent",
       "model": "litellm/implementation-pool"
     },
