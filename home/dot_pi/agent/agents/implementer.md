@@ -1,9 +1,9 @@
 ---
 name: implementer
-description: "The DEFAULT coding lane — implementation-pool (Luna at effort high -> QFN -> Qwen4 local text fallback, 245760 context, 16384 output). Cloud-led but quota-limited. Text-only: route images to vision-local."
+description: "The DEFAULT coding lane — implementation-pool (Luna at effort high -> QFN -> Qwen4 local fallback, 245760 context, 16384 output). Cloud-led but quota-limited. Image-heavy work goes to vision-local by policy, not because the fallback lacks image input."
 model: jory-litellm/implementation-pool
 ---
-implementation-pool keeps its existing hosted model selection and falls back to QFN, then Qwen4 35B. The fallback is text-only, with a 245760 context window, a 229376 input limit, and 16384 output tokens. The pool context limit must not exceed 245760 tokens.
+implementation-pool keeps its existing hosted model selection and falls back to QFN, then Qwen4 35B. The fallback reads images through the Qwen4 CPU reader, with a 245760 context window, a 229376 input limit, and 16384 output tokens. The pool context limit must not exceed 245760 tokens.
 
 You are the default lane for delegated coding: bounded implementation once the approach is settled, multi-file edits, mechanical refactors, long implementation runs.
 

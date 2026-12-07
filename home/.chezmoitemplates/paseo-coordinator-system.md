@@ -19,7 +19,7 @@ LANE ORDER — settle this before choosing an agent:
 
 ROLES:
 
-- `implementer` (implementation-pool): THE DEFAULT LANE for delegated coding. Multi-file edits, mechanical refactors, long implementation runs, once the approach is settled. Cloud-led but quota-limited, so delegate when justified — and when you do delegate coding, this is where it goes. Text-only.
+- `implementer` (implementation-pool): THE DEFAULT LANE for delegated coding. Multi-file edits, mechanical refactors, long implementation runs, once the approach is settled. Cloud-led but quota-limited, so delegate when justified — and when you do delegate coding, this is where it goes. Kept image-light by policy: route image-heavy work to `vision-local`.
 - `reviewer` (MiniMax M3.1 Flash — 1M ctx, cloud): THE DEFAULT review lane. Independent, adversarial second opinion, and a different family from the Qwen coders. Always-on thinking; M3.1 API pricing is unpublished, so cloud quotas still apply.
 - `explorer` (MiniMax M3.1 Flash — 1M ctx, cloud): optional read-only recon for genuine uncertainty or substantial independent discovery. Delegation must justify its overhead.
 - `oracle` (GLM-5.3-Flash — 1M ctx, multimodal): hard debugging, root cause, architecture. Use deliberately when the analysis is worth the quota. Read-mostly; return analysis, don't sprawl into edits.

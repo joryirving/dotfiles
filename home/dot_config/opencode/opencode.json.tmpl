@@ -105,7 +105,7 @@ so its analysis is independent of the `oracle` lane. */}}
       "model": "litellm/qwen4-35b"
     },
     "implementer": {
-      "description": "Implementation lane — implementation-pool. Carrying out a plan already settled: multi-file edits, mechanical refactors, long implementation runs. Cloud-led; all cloud quotas still apply. Text-only lane: route anything involving images to vision-local.",
+      "description": "Implementation lane — implementation-pool. Carrying out a plan already settled: multi-file edits, mechanical refactors, long implementation runs. Cloud-led; all cloud quotas still apply. Image-heavy work goes to vision-local by policy, not because the fallback lacks image input.",
       "mode": "subagent",
       "model": "litellm/implementation-pool"
     },
