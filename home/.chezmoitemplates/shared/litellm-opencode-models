@@ -1,6 +1,6 @@
         "qwen3.8-flash-next-chat": { "name": "Qwen3.8-Flash-Next non-thinking (QFN Gufo)", "limit": { "context": 271360, "output": 32768 } },
         "qwen3.8-flash-next": { "name": "Qwen3.8-Flash-Next (QFN Gufo, vision)", "limit": { "context": 271360, "output": 32768 } },
-        "qwen4-35b": { "name": "Qwen4 35B (local text)", "limit": { "context": 262144, "output": 16384 } },
+        "qwen4-35b": { "name": "Qwen4 35B (local text)", "limit": { "context": 245760, "input": 229376, "output": 16384 } },
         "kimi-k2.8": { "name": "Kimi K2.8 Preview", "limit": { "context": 1048576, "output": 32768 } },
         "kimi-k3.1": { "name": "Kimi K3.1 Pro", "limit": { "context": 262144, "output": 131072 } },
         "dsv4.1f": { "name": "DeepSeek V4.1 Flash", "limit": { "context": 1000000, "output": 393216 } },
@@ -10,5 +10,5 @@
         "reasoning-pool": { "name": "Reasoning Pool", "limit": { "context": 271360, "output": 16384 } },
         "frontier-pool": { "name": "Frontier Pool", "limit": { "context": 272000, "output": 16384 } },
         "free-pool": { "name": "Free Pool (public work only)", "limit": { "context": 200000, "output": 16384 } },
-        {{/* implementation-pool uses Qwen4 35B as the local fallback. Keep its declared limit aligned with the alias. */}}
-        "implementation-pool": { "name": "Implementation Pool (Qwen4 35B fallback)", "limit": { "context": 262144, "output": 16384 } }
+        {{/* QFN and Qwen4 are local fallbacks. Keep every pool context window at or below its 245760 ceiling. */}}
+        "implementation-pool": { "name": "Implementation Pool", "limit": { "context": 245760, "input": 229376, "output": 16384 } }

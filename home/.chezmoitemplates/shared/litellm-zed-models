@@ -14,7 +14,7 @@
           {
             "name": "qwen4-35b",
             "display_name": "Qwen4 35B (local text)",
-            "max_tokens": 262144,
+            "max_tokens": 245760,
             "max_output_tokens": 16384,
             "capabilities": { "tools": true, "images": false, "parallel_tool_calls": false, "prompt_cache_key": false, "chat_completions": true, "interleaved_reasoning": false }
           },
@@ -58,7 +58,7 @@
           },
           {
             "name": "implementation-pool",
-            "max_tokens": 271360,
+            "max_tokens": 245760,
             "max_output_tokens": 16384,
             "capabilities": { "tools": true, "images": false, "parallel_tool_calls": true, "prompt_cache_key": true, "chat_completions": true, "interleaved_reasoning": false }
           },

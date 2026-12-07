@@ -67,11 +67,19 @@
     }
   }
   , "agent": {
-    {{/* Coordinators keep private work local. QFN and Qwen4 slot counts are shared capacity, not reservations. */}}
+    {{/* Coordinator + role subagents. A strong reasoning coordinator plans and
+         delegates via the task tool; everyday default stays `auto`. Tab to
+         `coordinator` (cloud + local lanes) or `coordinator-local` (on-prem only)
+         for orchestration.
+
+         Cloud subscriptions are quota-limited, including fixed-price plans; do not
+assume any role costs nothing or that only oracle is rate-capped. Local lanes
+share capacity, so account for contention. Coordinator stays on reasoning-pool
+so its analysis is independent of the `oracle` lane. */}}
     "coordinator": {
-      "description": "QFN local coordinator. Keep private work local. Delegate text implementation and exploration to Qwen4 roles. Route images to QFN vision. QFN has two shared slots; Qwen4 has four. These slots are shared capacity, not reservations.",
+      "description": "Reasoning coordinator — handles small low-risk work directly and delegates selectively to role subagents",
       "mode": "primary",
-      "model": "litellm/qwen3.8-flash-next",
+      "model": "litellm/reasoning-pool",
       "prompt": {{ includeTemplate "opencode-coordinator-prompt.md.tmpl" . | toJson }}
     },
     "vision-local": {
@@ -81,25 +89,25 @@
       "prompt": "You read images. Answer only what was asked: transcribe text faithfully, describe layout and structure precisely, and say plainly when something is illegible rather than guessing. Keep it compact - you are feeding a coordinator, not a human reader."
     },
     "coordinator-local": {
+      "description": "Local-only coordinator: handles small low-risk work directly and delegates bounded work to up to two agentic-local workers. Shared capacity; wait for workers before continuing.",
       "mode": "primary",
       "model": "litellm/qwen3.8-flash-next",
-      "description": "Local-only QFN coordinator for private work. QFN has two shared slots; Qwen4 has four. Slots are shared capacity, not reservations.",
       "prompt": {{ includeTemplate "opencode-coordinator-local-prompt.md.tmpl" . | toJson }}
     },
     "explorer": {
-      "description": "Default recon — codebase scouting, search, 'where/how is X', read-only. Qwen4 35B local text (262144 context, 16384 output). Shared local capacity; check contention and do not imply reserved slots. Use only for genuine uncertainty or substantial independent discovery; no automatic fanout.",
+      "description": "Default recon — codebase scouting, search, 'where/how is X', read-only. MiniMax M3.1 Flash (1M ctx, cloud; always-on thinking). M3.1 API pricing is unpublished; quotas still apply. Use only for genuine uncertainty or substantial independent discovery; no automatic fanout.",
       "mode": "subagent",
-      "model": "litellm/qwen4-35b"
+      "model": "litellm-anthropic/MiniMax-M3.1-Flash"
     },
     "agentic-local": {
-      "description": "Local text sub-agent — Qwen4 35B (262144 context, 16384 output). Bounded file-scoped implementation, reconnaissance, and review passes. Shared local capacity; check contention and do not imply reserved slots. Text-only; route images to vision-local.",
+      "description": "Local text sub-agent — Qwen4 35B (245760 context, 16384 output). Bounded file-scoped implementation, reconnaissance, and review passes. Shared local capacity; check contention and do not imply reserved slots. Text-only; route images to vision-local.",
       "mode": "subagent",
       "model": "litellm/qwen4-35b"
     },
     "implementer": {
-      "description": "Implementation lane — Qwen4 35B local text (262144 context, 16384 output). Carrying out a settled plan: bounded file-scoped edits, multi-file implementation, and mechanical refactors. Shared local capacity; check contention and do not imply reserved slots. Text-only; route anything involving images to vision-local.",
+      "description": "Implementation lane — implementation-pool. Carrying out a plan already settled: multi-file edits, mechanical refactors, long implementation runs. Cloud-led; all cloud quotas still apply. Text-only lane: route anything involving images to vision-local.",
       "mode": "subagent",
-      "model": "litellm/qwen4-35b"
+      "model": "litellm/implementation-pool"
     },
     "oracle": {
       "description": "Hard debugging / architecture — GLM-5.3 Flash (1M ctx, multimodal), the strongest analysis tier available. Rate-capped but roomy: ~3x the GLM-5.3 quota on the coding plan, shared with other consumers. Still not the default lane.",
