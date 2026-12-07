@@ -13,7 +13,7 @@
           },
           {
             "name": "qwen4-35b",
-            "display_name": "Qwen4 35B (local text)",
+            "display_name": "Qwen4 35B (local)",
             "max_tokens": 245760,
             "max_output_tokens": 16384,
             "capabilities": { "tools": true, "images": false, "parallel_tool_calls": false, "prompt_cache_key": false, "chat_completions": true, "interleaved_reasoning": false }
