@@ -6,10 +6,17 @@
           },
           {
             "name": "qwen3.8-flash-next",
-            "display_name": "Qwen3.8-Flash-Next (Strix + Strata)",
+            "display_name": "Qwen3.8-Flash-Next (QFN Gufo)",
             "max_tokens": 271360,
             "max_output_tokens": 32768,
             "capabilities": { "tools": true, "images": true, "parallel_tool_calls": false, "prompt_cache_key": false, "chat_completions": true, "interleaved_reasoning": false }
+          },
+          {
+            "name": "qwen4-35b",
+            "display_name": "Qwen4 35B (local text)",
+            "max_tokens": 262144,
+            "max_output_tokens": 16384,
+            "capabilities": { "tools": true, "images": false, "parallel_tool_calls": false, "prompt_cache_key": false, "chat_completions": true, "interleaved_reasoning": false }
           },
           {
             "name": "kimi-k2.8",

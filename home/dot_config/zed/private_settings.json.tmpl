@@ -114,16 +114,12 @@
     },
     "default_model": {
       "provider": "LiteLLM",
-      "model": "qwen3.8-flash-next",
+      "model": "qwen4-35b",
     },
-    // Zed has ONE global subagent model (no per-task choice like opencode), so it
-    // can't fan out to cheap lanes the way opencode's `explorer` does. Bound to
-    // the flash-next group: Strata (UD-IQ4_XS on the 3090, 2 slots) with Strix
-    // overflow. The local pool is four sessions shared with Courier and Foreman,
-    // so keep Zed subagent jobs bounded.
+    // Zed uses Qwen4 for text subagents; local capacity is shared, not reserved.
     "subagent_model": {
       "provider": "LiteLLM",
-      "model": "qwen3.8-flash-next",
+      "model": "qwen4-35b",
     },
     // Commit-message path (Zed routes this around the agent panel; AGENTS.md covers the rest).
     "commit_message_instructions": "Conventional Commits: `type(scope): imperative summary`, lowercase, ~50 char subject. Add a body only if the why isn't obvious from the diff — a few tight lines, no walls, no filler adjectives, don't restate the diff.",
@@ -135,6 +131,7 @@
     "favorite_models": [
       { "provider": "LiteLLM", "model": "frontier-pool" },
       { "provider": "LiteLLM", "model": "reasoning-pool" },
+      { "provider": "LiteLLM", "model": "qwen4-35b" },
       { "provider": "LiteLLM", "model": "qwen3.8-flash-next" },
       { "provider": "anthropic", "model": "MiniMax-M3.1-Flash" },
       { "provider": "LiteLLM", "model": "dsv4.1f" },

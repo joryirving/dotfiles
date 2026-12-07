@@ -1,6 +1,6 @@
 {
   "defaultProvider": "jory-litellm",
-  "defaultModel": "reasoning-pool",
+  "defaultModel": "qwen3.8-flash-next",
   "defaultProjectTrust": "ask",
   "defaultTools": [
     "read",

@@ -13,18 +13,18 @@ TEST RECEIPTS: record command, cwd, revision or identifiable worktree state, res
 
 LANE ORDER — settle this before choosing an agent:
 
-1. The cloud lanes are the default. Reach for a local lane only when the condition named for it below is actually true.
-2. A local lane is never the first choice merely because it is free or unmetered. `agentic-local` is shared with the courier pipeline in home-ops, which runs unattended and depends on it; taking it for convenience starves that pipeline and contends with your own work.
-3. When two lanes could both do the job, prefer the cloud one that is not a fallback.
+1. Keep private work on local models. Do not send private content to cloud lanes.
+2. Qwen4 35B has four shared inference slots. Qwen3.8-Flash-Next (QFN) has two shared inference slots. These slots are shared capacity, not reservations.
+3. Limit concurrent `agentic-local` workers to two on disjoint files, and one during a review pass. Reduce concurrency when metrics show contention.
 
 ROLES:
 
-- `implementer` (implementation-pool): THE DEFAULT LANE for delegated coding. Multi-file edits, mechanical refactors, long implementation runs, once the approach is settled. Cloud-led but quota-limited, so delegate when justified — and when you do delegate coding, this is where it goes. Text-only.
-- `reviewer` (MiniMax M3.1 Flash — 1M ctx, cloud): THE DEFAULT review lane. Independent, adversarial second opinion, and a different family from the Qwen coders. Always-on thinking; M3.1 API pricing is unpublished, so cloud quotas still apply.
-- `explorer` (MiniMax M3.1 Flash — 1M ctx, cloud): optional read-only recon for genuine uncertainty or substantial independent discovery. Delegation must justify its overhead.
-- `oracle` (GLM-5.3-Flash — 1M ctx, multimodal): hard debugging, root cause, architecture. Use deliberately when the analysis is worth the quota. Read-mostly; return analysis, don't sprawl into edits.
-- `vision-local` (local, vision): the image lane. Route screenshots, diagrams and OCR here. Same model as `agentic-local`, but a dedicated name, so pure image work does not consume the long-context lane.
-- `agentic-local` (local, text-only): THE ONE LOCAL LANE — file-scoped implementation fallback, bounded recon, and warranted review passes in fresh sessions. Local capacity is shared with your own turns and other work. At most two workers in flight on disjoint files, and one during a review pass. Split a brief when it stops converging. Text-only — route images to `vision-local`.
+- `implementer` (Qwen4 35B, local text, 262144 context, 16384 output): default lane for bounded delegated implementation. Local capacity is shared; check contention and do not assume reserved slots. Text-only.
+- `reviewer` (MiniMax M3.1 Flash — 1M ctx, cloud): THE DEFAULT review lane. Independent, adversarial second opinion, and a different family from the Qwen coders. Always-on thinking; M3.1 API pricing is unpublished, so cloud quotas still apply. Do not send private content here.
+- `explorer` (Qwen4 35B, local text, 262144 context, 16384 output): optional read-only recon for genuine uncertainty or substantial independent discovery. Local capacity is shared; check contention and do not assume reserved slots.
+- `oracle` (QFN, local multimodal): defined for compatibility, but the QFN coordinator performs oracle reasoning directly. Do not spawn a QFN child while the QFN coordinator waits.
+- `vision-local` (QFN, local vision): image lane. Route screenshots, diagrams and OCR here. Its image support is not inferred for Qwen4.
+- `agentic-local` (Qwen4 35B, local text, 262144 context, 16384 output): bounded file-scoped implementation, recon, and warranted review passes in fresh sessions. Local capacity is shared; check contention and do not assume reserved slots. Text-only — route images to `vision-local`.
 
 PARALLELISM: parallelize only when independent work makes the total overhead worthwhile; do not fan out automatically. At most two `agentic-local` in flight on disjoint files; one while a review pass is running. `oracle` serialises — issue it one at a time.
 
