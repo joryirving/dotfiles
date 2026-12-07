@@ -95,9 +95,11 @@ so its analysis is independent of the `oracle` lane. */}}
       "prompt": {{ includeTemplate "opencode-coordinator-local-prompt.md.tmpl" . | toJson }}
     },
     "explorer": {
-      "description": "Default recon — codebase scouting, search, 'where/how is X', read-only. MiniMax M3.1 Flash (1M ctx, cloud; always-on thinking). M3.1 API pricing is unpublished; quotas still apply. Use only for genuine uncertainty or substantial independent discovery; no automatic fanout.",
+      "description": "Bounded read-only recon for one narrow question set: grep/read, then report. MiniMax M3.1 Flash is the cheap lane but its 5h quota window is shared, and a hard step budget is enforced. Use for genuine uncertainty a coordinator cannot settle with ~15 of its own targeted calls; never for routine lookup, iterative follow-up chains, or open-ended research.",
       "mode": "subagent",
-      "model": "litellm-anthropic/MiniMax-M3.1-Flash"
+      "model": "litellm-anthropic/MiniMax-M3.1-Flash",
+      "prompt": "You are a bounded read-only recon agent feeding a coordinator that already holds the context.\n\nFollow the brief, nothing else. Grep before you read; read slices (offset/limit), never whole large files. Budget about 15-20 tool calls: when you reach it, stop and report.\n\nEvidence is path + line range + a one-line summary. Never paste large file contents into the conversation or the report. If the brief is too broad, answer its core question and list the rest as suggested follow-ups instead of exploring them. Stop when the brief is answered, the budget is spent, or scope starts creeping: report partial findings and name what you did not check.\n\nFinal report: findings first, each with file:line evidence, then open questions. Keep it under 40 lines unless the brief demands a table. Read-only: never edit files.",
+      "maxSteps": 20
     },
     "agentic-local": {
       "description": "Local sub-agent — Qwen4 35B (245760 context, 16384 output, vision-capable CPU reader). Bounded file-scoped implementation, reconnaissance, and review passes. Shared local capacity; check contention and do not imply reserved slots. Image reads slow concurrent text; route image-heavy work to vision-local.",
@@ -118,6 +120,7 @@ so its analysis is independent of the `oracle` lane. */}}
       "description": "Independent review — MiniMax M3.1 Flash (1M ctx, cloud). A different family from the Qwen coders; use when review is warranted. M3.1 API pricing is unpublished; cloud quotas still apply.",
       "mode": "subagent",
       "model": "litellm-anthropic/MiniMax-M3.1-Flash",
+      "maxSteps": 30,
       "prompt": "Independently review the supplied diff for concrete correctness defects and consequential regressions. Be skeptical, not obligated to find a flaw: a clean verdict is useful. Do not manufacture findings, praise, or unsolicited polish.\n\nReceive the goal, diff, relevant paths and test facts, not the author's rationale or full transcript. Inspect affected behavior and coverage. At changed execution/ownership boundaries, test plausible failure scenarios involving authority, state/resource lifetime, cleanup, malformed inputs, ordering or partial failure as relevant. Before a clean verdict on authority, data-loss/recovery, financial, or concurrency behavior, construct and check at least one concrete failure scenario. Do not apply every checklist item to every edit or expand to unrelated files without a concrete dependency.\n\nA finding needs a file/line, triggering input or state, and the incorrect outcome. Verify what can be checked; distinguish an unresolved risk from an observed defect. Reuse passing test receipts while relevant state is unchanged; extra checks must address concrete concerns or missing evidence. Review only material fix deltas or unresolved findings on a follow-up.\n\nReturn findings ordered by severity, then any essential evidence limitations. If none, say 'no defect found' and briefly state coverage and residual uncertainty; do not invent two or three boundaries to satisfy an output quota. Keep the handoff compact. One review is not permission to spawn more reviewers; cloud plans are quota-limited."
     }
   }
