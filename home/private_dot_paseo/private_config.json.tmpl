@@ -12,15 +12,6 @@
     "appendSystemPrompt": {{ includeTemplate "paseo-daemon-system-prompt.md" . | toJson }},
     "terminalProfiles": [
       {
-        "id": "pi",
-        "name": "Pi",
-        "command": "pi",
-        "args": [
-          {{ "{{{prompt}}}" | toJson }}
-        ],
-        "icon": "pi"
-      },
-      {
         "id": "opencode",
         "name": "OpenCode",
         "command": "opencode",
@@ -98,7 +89,7 @@
         "enabled": true
       },
       "pi": {
-        "enabled": true
+        "enabled": false
       },
       "glm-acp-agent": {
         "extends": "acp",
