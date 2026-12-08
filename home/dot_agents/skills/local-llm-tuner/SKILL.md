@@ -47,8 +47,11 @@ than the engine under test, so measurement does not compete with inference.
   a game in the background).
 - Compare A/B by interleaving (A B A B A B), never "all A then all B".
 - Keep raw output: command line, config, server log, and the JSON the scripts
-  write. On a cluster, store evidence and qualification scripts in
-  `joryirving/repo-bench` (see `references/infrastructure.md`).
+  write. Sanitize credentials, authorization headers, sensitive environment
+  variables, private prompts, and configuration snapshots before committing or
+  publishing, even to a private repo. On a cluster, store evidence and
+  qualification scripts in `joryirving/repo-bench` (see
+  `references/infrastructure.md`).
 
 ## 2. Qualify workloads the way production runs them
 
@@ -58,10 +61,11 @@ than the engine under test, so measurement does not compete with inference.
 - Deterministic runs (temperature 0, fixed seed) are diagnostic tools: flag
   verification, regression detection, determinism checks. They are not universal
   quality gates.
-- Cover what production covers: production context sizes, concurrent streams,
-  mixed prefill/decode, tool continuations, cache reuse, expert residency, and
-  host/cgroup memory. `references/infrastructure.md` lists each dimension and
-  how to test it.
+- Cover the workload dimensions the change can affect: production context
+  sizes, concurrent streams, mixed prefill/decode, tool continuations, cache
+  reuse, expert residency, host/cgroup memory. `references/infrastructure.md`
+  is a risk-based checklist: map the lever to the dimensions it touches, test
+  those, and record what you skipped.
 - Test proportionate to the risk of the change. A simple reversible configuration
   adjustment needs a representative baseline-vs-candidate run, not an exhaustive
   matrix.

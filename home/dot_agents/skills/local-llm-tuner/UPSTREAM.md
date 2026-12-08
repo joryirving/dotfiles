@@ -25,6 +25,16 @@ llama.cpp):
   `joryirving/repo-bench`, and restoring production before finishing.
 - `references/infrastructure.md`: new. Cluster stack and ground rules, workload
   dimensions, matched controls, effective-settings verification.
-- `scripts/bench_concurrent.py`: new. Concurrent streams with mixed prompt sizes.
+- `scripts/bench_concurrent.py`: new. Concurrent streams with mixed prompt
+  sizes, cold and warm rounds, client-side rates labeled events/s.
+
+Limitations of the verbatim upstream scripts (documented, not forked):
+
+- `common.py` counts streaming events, not tokens. The client-side rate in
+  `bench.py` (labeled "client ... tok/s") is therefore events/s. Use the
+  server-reported `predicted_per_second` for token rates.
+- The bundled scripts hardcode temperature 0 and seed 1. Workload
+  qualification with recommended sampling needs project-specific scripts
+  (see `references/infrastructure.md`).
 
 The upstream text at the pinned commit is the reference for every change above.

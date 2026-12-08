@@ -42,23 +42,32 @@ the joryirving stack: Kubernetes, Flux, LLMKube, Strata, Gufo, and llama.cpp.
 - Store every raw benchmark output, server log, configuration snapshot, and
   result table in `joryirving/repo-bench`, and commit it so another person can
   rerun the work.
+- Sanitize before committing or publishing, including to private repositories:
+  strip credentials, authorization headers, sensitive environment variables,
+  private prompts, and configuration snapshots from raw output, logs, and
+  request dumps. Check server logs and request dumps for tokens and
+  `Authorization:` headers before you push.
 - Write the qualification scripts (the workload definition for each candidate)
   into repo-bench next to the evidence. The generic tools in `scripts/` are
   starting points; project-specific qualification scripts live in repo-bench.
 - Put `AUDIT.md` and `verify.sh` (see `SKILL.md` section 8) in repo-bench with
   the evidence.
 
-## Workload dimensions to cover
+## Workload dimensions: risk-based checklist
 
-Qualification must exercise what production exercises. For each candidate
-configuration, cover:
+Qualification should exercise what production exercises, scaled to the risk of
+the change. Not every candidate needs every dimension. Map each lever to the
+dimensions it can affect, test those, and record which dimensions you skipped
+and why.
+
+The dimensions:
 
 1. Production context sizes — use the context lengths production actually runs,
    not only short prompts. `scripts/bench_long.py` sweeps sizes; set them from
    production values.
 2. Concurrent streams — `scripts/bench_concurrent.py` measures N parallel
-   requests. Latency and throughput under concurrency differ from single-stream
-   numbers.
+   requests in cold and warm rounds. Latency and throughput under concurrency
+   differ from single-stream numbers.
 3. Mixed prefill/decode — real traffic mixes long prompts with generation.
    Measure prompt-read speed and generation speed separately and together. A
    configuration can win one and lose the other.
@@ -76,6 +85,17 @@ configuration, cover:
    and host pressure. A configuration that fits in VRAM but exceeds the cgroup
    limit gets OOMKilled under load.
 
+Suggested scaling:
+
+- Low-risk reversible tweak (one flag, one cache size): a representative
+  production context size and one concurrency run, plus any dimension the lever
+  directly touches. A cache-size flag touches expert residency and host memory.
+- Serving configuration change (batching, cache policy, memory split): add
+  concurrent streams, mixed prefill/decode, cache reuse, and both memory
+  dimensions.
+- Kernel change, quantization swap, or engine upgrade: all dimensions, plus the
+  gates in `SKILL.md` section 5.
+
 ## Qualification settings
 
 - Use the model's recommended sampling settings for workload qualification. The
@@ -85,11 +105,9 @@ configuration, cover:
   quality gates. The bundled scripts are deterministic; write project-specific
   qualification scripts in repo-bench when the workload needs recommended
   sampling.
-- Test proportionate to the risk of the change. A simple reversible
-  configuration adjustment (one flag, one cache size) needs a representative
-  baseline-vs-candidate run plus the gates that match its risk. Do not build an
-  exhaustive matrix. Reserve full matrices for risky changes: kernel changes,
-  quantization swaps, cache-policy changes, engine upgrades.
+- Test proportionate to the risk of the change. The checklist above says what
+  that means per risk level. Do not build an exhaustive matrix for a simple
+  reversible adjustment.
 
 ## Model failures vs engine regressions
 
