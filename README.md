@@ -7,3 +7,17 @@ This is my attempt at dotfiles.
 ```
 chezmoi init git@github.com:joryirving/dotfiles.git
 ```
+
+## Courier takeover
+
+Chezmoi installs the shared workflow at `~/.agents/skills/courier-takeover/`.
+From the target checkout, run `/courier 123` in OpenCode or Claude Code.
+In Zed, select `/courier` in the Agent Panel and enter the number in the same message.
+In Codex, select the skill with `/skills` or enter `$courier-takeover 123`.
+If a client does not expose these commands, ask it to use `courier-takeover` with the number.
+
+The workflow needs GitHub access, Dispatch MCP with a maintainer credential, and read access to the Courier cluster.
+If a worker can still write, the skill asks before requesting a supported stop for that run.
+If it cannot verify termination and ownership, it stops before changing the branch.
+A Dispatch issue claim does not transfer a PR-fix assignment or prevent Courier from starting one.
+If the deployed tools cannot rule out that race, the skill reports the missing control and stops.
