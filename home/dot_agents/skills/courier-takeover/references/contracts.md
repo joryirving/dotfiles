@@ -1,0 +1,26 @@
+# Dispatch and Courier contract
+
+Discover the connected MCP tools and compare their schemas with this reference before writing. The Dispatch implementation lives in `src/mcp/server.ts`, `src/lib/mc-client.ts`, and `src/app/api/issues/claim/route.ts`.
+
+## Dispatch issue ownership
+
+- `resolve_issue({repoFullName, issueNumber})` returns the issue ID, labels, status, and lane. `list_issues({repo})` and GitHub provide additional ownership evidence.
+- `get_queue({agentName, includeClaimed: true, includeWithheld: true})` reads the named agent's queue. `list_pr_fixes({includeBlocked: true})` reads the PR-fix queue view, including blocked and parked items. Neither is proof that no hand-out exists. Do not use Dispatch `next-task` as a read-only probe. It can hand out PR-fix work.
+- `claim_work({repoFullName, issueNumber, agentName, force: true, status: "in-progress"})` resolves, force-claims, then sets status in separate operations. It requires a maintainer credential for the forced claim. A failed status write can leave the claim in place. Check live state after errors or timeouts. Labels in the task contract come from before the claim. Re-read live labels and status and require the interactive agent to be the sole owner before proceeding.
+- If the PR has no uniquely linked Dispatch issue, there is no issue for `claim_work` to take over. Do not claim the PR number as an issue or create a surrogate issue. Stop and report the missing linkage or PR-fix transfer capability.
+
+## Courier stop and evidence
+
+Check the deployed version against Courier's `api/v1alpha1/coderun_types.go`, `internal/controller/coderun_controller.go`, and `internal/harness/coordinator.go`. Read only the fields needed for the decision. Do not expose `status.sourceReceipt`, credentials, or opaque Dispatch tokens.
+
+- Use read-only Kubernetes inspection against the verified context. List `coderuns.courier.misospace.dev` and pods across the deployment's relevant namespaces. Correlate `spec.repo`, `spec.mode`, `spec.ref`, `spec.workItemID`, `status.pr`, and the recorded branch/head repository. The meaning of `spec.ref` depends on the mode. Check pod owner UIDs and the deployment's run labels, including `courier.misospace.dev/coderrun`, for coordinator, worker, and helper pods.
+- Inspect phase, pending retries or relaunches, active operations, and outstanding source reports. Treat pending admission, CI waits that can resume, and unsettled retry requests as potential writers. Do not infer safety from the phase name alone.
+- The native coordinator supports `courier.misospace.dev/soft-stop` on a `Running` CoderRun with a live coordinator. The value is a fresh request ID, at most 128 characters. After user confirmation, set only this annotation on the selected run. Use an atomic UID and resource-version precondition so a replacement or changed run cannot receive stale approval. Do not overwrite a different outstanding stop request. The stop is graceful and can publish the worker's current work before exit.
+- Match `status.controlRequest` and `status.controlRequestAck` to the request ID and target pod UID. Then make sure that the run reached a non-resuming outcome, its operations drained, its pods terminated, and its source report settled or cannot write late. Refresh the branch and PR after the stop. If the run disappears before you can establish its disposition, stop unless other authoritative evidence proves termination and settlement.
+- The soft-stop is tied to a running coordinator incarnation. It does not cancel pending admission, stop a run without a live coordinator, or prevent a new run. If no supported per-item control covers the observed state, stop and report the run and phase.
+
+## Return work to review
+
+- Issue claims and PR-fix hand-outs are separate. The reviewed MCP schema exposes no tool to transfer or reserve a specific PR-fix generation for an interactive takeover. `ack_pr_fix` acknowledges an existing hand-out. `requeue_pr_fix` returns blocked work to the queue. Neither grants exclusive access. If an outstanding hand-out or eligible queued item can admit a writer despite the issue claim, stop before editing unless the deployment can prove a supported per-item exclusion.
+- After publication, re-read queue state. Use `mark_pr_fix({repo, pr, status, note, generation})` only for a confirmed applicable generation that the current credential is authorized to settle. Bearer marks require the generation. Worker credentials are scoped to their own hand-outs. Do not reuse Courier's receipts or mark a newer generation to bypass a conflict. Mark `fixed` only with evidence for that item's trigger and the published change. If the queue already reconciled the item, leave it alone. If the contract cannot settle it safely, report the exact gap.
+- With an open PR and verified ownership, use `set_issue_status({repoFullName, issueNumber, agentName, status: "in-review"})`. Then use `unclaim_issue({repoFullName, issueNumber, agentName})` to release only your claim when ready for normal follow-up. This preserves `in-review` while the linked PR is open. Unclaiming `in-progress` instead can return work to `ready`. Verify the resulting issue status, owner, and queue state. Do not set `done` for an open PR.
