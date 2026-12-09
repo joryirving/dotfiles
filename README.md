@@ -21,3 +21,10 @@ If a worker can still write, the skill asks before requesting a supported stop f
 If it cannot verify termination and ownership, it stops before changing the branch.
 A Dispatch issue claim does not transfer a PR-fix assignment or prevent Courier from starting one.
 If the deployed tools cannot rule out that race, the skill reports the missing control and stops.
+
+## Wrap up a merged PR
+
+From the task checkout, run `/wrapup` in OpenCode, Claude Code, or Zed.
+In Codex, choose `wrapup` from `/skills` or enter `$wrapup`.
+Chezmoi installs the shared skill at `~/.agents/skills/wrapup/`.
+The skill checks GitHub and local Git state before it updates the default branch or removes task work.
