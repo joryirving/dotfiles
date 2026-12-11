@@ -8,11 +8,13 @@ disable-model-invocation: true
 
 Run in the interactive session. Require an explicit takeover request with one positive issue or PR number. If the input is missing or ambiguous, ask before proceeding.
 
+Set the interactive Dispatch `agentName` to `smurf` unless the user explicitly supplies another name. Use that name consistently for Dispatch queue reads, claims, ownership checks, and settlement. Do not ask for a name when the default applies.
+
 ## Resolve the target
 
 1. Identify the GitHub repository from the checkout and its remotes. Resolve the number as an issue or PR in that repository.
 2. Find the linked issue and any existing open PR. Compare GitHub links, Dispatch records, and Courier run metadata. Record the PR head repository, branch, and SHA. If the links disagree or several branches or issues qualify, ask the user to identify the target.
-3. Read the [Dispatch and Courier contract](references/contracts.md). Inspect the issue owner, queue, and PR-fix records. Identify the interactive Dispatch agent and confirm that its existing credential permits a force-claim. Never reuse Courier's identity or attempt receipts.
+3. Read the [Dispatch and Courier contract](references/contracts.md). Inspect the issue owner, queue, and PR-fix records. Confirm that the existing Dispatch credential permits a force-claim for the selected `agentName`. Never reuse Courier's identity or attempt receipts.
 4. Inspect live CoderRuns and their execution pods in all relevant Courier namespaces. Match the repository, issue, PR, branch, and source work item. Record the namespace, name, UID, phase, and any active or resumable execution. Treat incomplete visibility as unknown.
 
 ## Stop the old worker and take ownership
