@@ -8,11 +8,13 @@ end
 
 set -gx MISE_FISH_AUTO_ACTIVATE 0
 set -gx HOMEBREW_NO_ANALYTICS 1
-set -gx HOMEBREW_BUNDLE_FILE $XDG_CONFIG_HOME/homebrew/brewfile
 set -gx HOMEBREW_NO_AUTO_UPDATE 1
 set -gx HOMEBREW_CASK_OPTS --no-quarantine
 
-type -q brew && timeout 5 brew shellenv | eval
+{{- if (eq .chezmoi.os "darwin") }}
+# `eval` ignores piped input in fish; `source` is what applies shellenv.
+test -x /opt/homebrew/bin/brew && /opt/homebrew/bin/brew shellenv fish | source
+{{- end }}
 
 if type -q gdu
     fish_add_path --global $HOMEBREW_PREFIX/opt/coreutils/libexec/gnubin

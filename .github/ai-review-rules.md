@@ -9,7 +9,7 @@ matter here — above all, **bumps to pinned upstream dependencies**.
 The highest-risk change in this repo is *not* a line of local code. It is a
 pinned upstream dependency moving, because the pinned code runs inside AI tools
 (opencode, zed, etc.) with full tool and filesystem access. A one-line hash bump
-in `home/dot_config/opencode/opencode.json.tmpl` can pull hundreds of upstream
+in `home/dot_config/opencode/private_opencode.json.tmpl` can pull hundreds of upstream
 commits. **Review the upstream delta, not just the one-line local change.**
 
 ## Mandatory upstream scan
