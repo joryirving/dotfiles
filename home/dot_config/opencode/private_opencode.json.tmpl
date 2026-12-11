@@ -6,19 +6,33 @@
   , "plugins": [
     { "package": "@eleboucher/opencode-memini-v2@0.7.42", "options": { "base_url": "https://memini.jory.dev", "namespace": "opencode" } }
   ]
-  , "enabled_providers": [{{ if eq .chezmoi.os "darwin" }}"lmstudio", {{ end }}"litellm-anthropic", "litellm"]
+{{- $splash := and (eq .chezmoi.os "darwin") (lookPath "splash-m1") }}
+  , "enabled_providers": ["litellm-anthropic", "litellm"{{ if $splash }}, "splash"{{ end }}]
   , "model": "litellm-anthropic/MiniMax-M3.1-Flash"
   , "provider": {
-    {{- if eq .chezmoi.os "darwin" }}
-    {{/* LM Studio runs locally on macOS only; absent off-Mac (Rpi5 jumpbox). */}}
-    "lmstudio": {
+    {{- if $splash }}
+    "splash": {
       "npm": "@ai-sdk/openai-compatible",
-      "name": "LM Studio",
+      "name": "Splash (local Qwen4-35B-A3B)",
       "options": {
-        "baseURL": "http://localhost:1234/v1"
+        "baseURL": "http://127.0.0.1:8000/v1",
+        "apiKey": "local"
       },
       "models": {
-{{ includeTemplate "shared/lmstudio-opencode-models" . }}
+        "qwen4-35b-a3b": {
+          "name": "Qwen4-35B-A3B (Splash, local)",
+          "reasoning": true,
+          "attachment": false,
+          "modalities": { "input": ["text"], "output": ["text"] },
+          "variants": {
+            "none": { "reasoningEffort": "none" },
+            "low": { "reasoningEffort": "low" },
+            "medium": { "reasoningEffort": "medium" },
+            "high": { "reasoningEffort": "high" },
+            "xhigh": { "reasoningEffort": "xhigh" }
+          },
+          "limit": { "context": 32768, "input": 24576, "output": 8192 }
+        }
       }
     },
     {{- end }}
