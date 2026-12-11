@@ -1,6 +1,4 @@
 {{- if (eq .chezmoi.os "linux") }}
-eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv)"
-
 for bindir in /usr/local/bin /usr/bin /bin /usr/local/sbin /sbin /usr/sbin
     test -d $bindir && fish_add_path --global $bindir
 end
@@ -11,11 +9,18 @@ set -gx HOMEBREW_NO_ANALYTICS 1
 set -gx HOMEBREW_NO_AUTO_UPDATE 1
 set -gx HOMEBREW_CASK_OPTS --no-quarantine
 
-{{- if (eq .chezmoi.os "darwin") }}
-# `eval` ignores piped input in fish; `source` is what applies shellenv.
+{{- if or (eq .chezmoi.os "darwin") (eq .chezmoi.os "linux") }}
+{{- if eq .chezmoi.os "linux" }}
+for brew in /home/linuxbrew/.linuxbrew/bin/brew
+{{- else }}
 for brew in /opt/homebrew/bin/brew /usr/local/bin/brew
+{{- end }}
     if test -x $brew
-        $brew shellenv fish | source
+        set -l brew_bin (path dirname $brew)
+        if test "$HOMEBREW_PREFIX" != (path dirname $brew_bin); or not contains -- $brew_bin $PATH
+            # Homebrew emits nothing if its bin and sbin already lead PATH.
+            env PATH=/usr/bin:/bin $brew shellenv fish | source
+        end
         break
     end
 end
