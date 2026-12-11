@@ -12,8 +12,8 @@ function commit --description 'git conventional commits'
         set title $argv[1]
         set description $argv[2..-1]
         if not string length -q $description
-            printf "Whoops you are missing a commit message" | cowsay | lolcat
-            return
+            echo "Whoops you are missing a commit message" >&2
+            return 1
         end
         set short (string trim (string split "//" "$description" -f1))
         set long (string trim (string split "//" "$description" -m1 -f2))
