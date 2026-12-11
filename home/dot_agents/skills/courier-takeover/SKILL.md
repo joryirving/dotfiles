@@ -32,9 +32,15 @@ Set the interactive Dispatch `agentName` to `smurf` unless the user explicitly s
 3. Continue on the existing PR head when one exists. Preserve both local work and the worker's published changes. If you cannot write to that head, stop rather than opening a competing PR. Follow the repository's normal branch workflow if no PR exists. Use the repository's PR, Git, review, and verification skills when available.
 4. Make the smallest coherent change that addresses the valid findings and acceptance criteria. Run relevant checks and regression tests. Record the commands and results.
 
-## Audit, publish, and settle
+## Audit, publish, and watch for AI review
 
 1. Compare the PR body with the complete change against its base. Correct stale claims, design details, issue links, test results, and known limitations. Report only verification you performed or observed, with its source.
 2. Recheck ownership, worker state, and the remote head. If the head moved unexpectedly, stop and reconcile before publishing. Commit and push without force. Update the existing PR, or create one through the repository's normal workflow if none exists. Make sure that GitHub shows the expected head and body.
-3. Reconcile the issue and any PR-fix record through the [Dispatch contract](references/contracts.md). Do not merge, approve your own PR, dismiss reviews, or resolve unaddressed findings.
-4. Report the PR URL, commit SHA, addressed findings, verification results, Dispatch disposition, and remaining blockers. If you stopped after a mutation, report what changed and what remains claimed or unsettled. Do not silently unclaim, requeue, or retry a conflicting mutation.
+3. Watch for AI review unless the user opts out. Prefer a read-only event watch. If none is available, poll GitHub in the background with backoff. By default, stop waiting after 30 minutes total. Do not trigger reviews or post reminders by default. Stop and report if the reviewer is unavailable, the wait expires, the PR closes, or the head changes unexpectedly.
+4. Use only the configured AI reviewer's verdict for the current head SHA. Stop the watch on `APPROVE` or `INCOMPLETE` with an explicit approve disposition. Do not count an older verdict, a passing check alone, or `INCOMPLETE` without approval.
+5. For other verdicts, verify each finding. Fix valid findings, run relevant checks, and reply in the review threads with the fix or the reason no change is needed. Before editing after a wait and before pushing, repeat the takeover's ownership, worker, queue, and head checks. Publish without force and wait for the new head's verdict. If progress requires user input or the reviewer repeats the same verdict with no actionable findings, stop and report the blocker.
+
+## Settle and report
+
+1. After an accepted verdict or an explicit opt-out, reconcile the issue and any PR-fix record through the [Dispatch contract](references/contracts.md). If the watch stops with a blocker, report the current ownership and leave settlement pending. Do not merge, approve your own PR, dismiss reviews, or resolve unaddressed findings.
+2. Report the PR URL, commit SHA, AI review verdict or watch status, addressed findings, verification results, Dispatch disposition, and remaining blockers. If you stopped after a mutation, report what changed and what remains claimed or unsettled. Do not silently unclaim, requeue, or retry a conflicting mutation.
