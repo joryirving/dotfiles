@@ -8,8 +8,6 @@ disable-model-invocation: true
 
 Use this skill only on explicit request. Load the shared Git and GitHub skills when available. Reuse their repository, pull request, and worktree guidance. Otherwise, use local Git and read-only GitHub tools or `gh`.
 
-Wrapup is workspace cleanup only. Use GitHub only to verify the repository and merge state. Do not call Dispatch, unclaim an issue, change its status, or settle PR-fix records. If the linked issue is closed, leave its claim in place. No Dispatch action is needed.
-
 ## Verify completion
 
 1. Record the current branch, full HEAD SHA, and checkout path. Use `git worktree list --porcelain -z` to identify the primary checkout and linked checkouts. Stop on a detached HEAD, a bare primary checkout, or uncertain checkout ownership.
@@ -33,6 +31,12 @@ Wrapup is workspace cleanup only. Use GitHub only to verify the repository and m
 2. Make sure no worktree has the feature branch checked out. If the tip is reachable from the updated default branch, use `git branch -d -- <feature>`. If Git refuses, report the reason and stop. If the tip is not reachable because of a squash or rebase merge, use `git update-ref -d refs/heads/<feature> <verified-head-sha>`. This deletes only the verified ref and fails if the tip changed. Use it only after the checks above and when no concurrent checkout can claim the branch. Do not use it to bypass a refusal for another reason.
 3. Preview stale metadata with `git worktree prune --dry-run --verbose` and keep the default expiration. Prune only if every previewed entry belongs to the completed task and is safe to remove. Missing paths can belong to offline worktrees. If any previewed entry is unrelated or uncertain, skip pruning and report why.
 4. Preview stale tracking refs with `git remote prune --dry-run <remote>` for the verified base remote. Prune only if the fetch mapping and preview affect only that remote's tracking namespace. Skip pruning if it can affect tags, local branches, or another remote's refs. Never push a deletion.
+
+## Reconcile Dispatch
+
+1. After verifying the merge, use the existing Dispatch workflow for the task. If there is no Dispatch task or the linked issue is unclear, do not guess or change Dispatch state.
+2. Check the linked issue's current state on GitHub before unclaiming. If the issue is closed, skip only the unclaim. Continue workspace cleanup and any other applicable Dispatch steps.
+3. If the merged PR is partial and the issue remains open, verify that the claim belongs to the interactive agent. Release only that claim with `unclaim_issue`. Do not close the issue or mark it done. If you cannot verify the issue state or claim owner, leave the claim alone and report why.
 
 ## Report readiness
 
