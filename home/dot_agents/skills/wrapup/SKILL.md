@@ -32,6 +32,12 @@ Use this skill only on explicit request. Load the shared Git and GitHub skills w
 3. Preview stale metadata with `git worktree prune --dry-run --verbose` and keep the default expiration. Prune only if every previewed entry belongs to the completed task and is safe to remove. Missing paths can belong to offline worktrees. If any previewed entry is unrelated or uncertain, skip pruning and report why.
 4. Preview stale tracking refs with `git remote prune --dry-run <remote>` for the verified base remote. Prune only if the fetch mapping and preview affect only that remote's tracking namespace. Skip pruning if it can affect tags, local branches, or another remote's refs. Never push a deletion.
 
+## Reconcile Dispatch
+
+1. After verifying the merge, use the existing Dispatch workflow for the task. If there is no Dispatch task or the linked issue is unclear, do not guess or change Dispatch state.
+2. Check the linked issue's current state on GitHub before unclaiming. If the issue is closed, skip only the unclaim. Continue workspace cleanup and any other applicable Dispatch steps.
+3. If the merged PR is partial and the issue remains open, verify that the claim belongs to the interactive agent. Release only that claim with `unclaim_issue`. Do not close the issue or mark it done. If you cannot verify the issue state or claim owner, leave the claim alone and report why.
+
 ## Report readiness
 
 From the primary checkout, make sure the default branch is checked out and HEAD equals its freshly fetched upstream SHA. Make sure the working tree is clean. Verify any removals against local refs and the worktree list. Report the merged PR URL, full baseline SHA, removed branch and worktree, and remaining blockers or skipped cleanup. If already at the clean baseline, report success without claiming a PR or removal. If a step fails after a change, report what completed and what remains. Do not guess which branch to delete on a later run.
