@@ -8,6 +8,8 @@ disable-model-invocation: true
 
 Use this skill only on explicit request. Load the shared Git and GitHub skills when available. Reuse their repository, pull request, and worktree guidance. Otherwise, use local Git and read-only GitHub tools or `gh`.
 
+Wrapup is workspace cleanup only. Use GitHub only to verify the repository and merge state. Do not call Dispatch, unclaim an issue, change its status, or settle PR-fix records. If the linked issue is closed, leave its claim in place. No Dispatch action is needed.
+
 ## Verify completion
 
 1. Record the current branch, full HEAD SHA, and checkout path. Use `git worktree list --porcelain -z` to identify the primary checkout and linked checkouts. Stop on a detached HEAD, a bare primary checkout, or uncertain checkout ownership.
