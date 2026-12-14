@@ -48,7 +48,7 @@
             "max_output_tokens": 131072,
             "capabilities": { "tools": true, "images": false, "parallel_tool_calls": false, "prompt_cache_key": true, "chat_completions": true, "interleaved_reasoning": false }
           },
-          // reasoning-pool: load-balanced. frontier-pool: priority failover kimi-k3.1 -> gpt-6.2-astra -> glm-5.3, no floor.
+          // reasoning-pool: load-balanced. frontier-pool: priority failover kimi-k3.1 -> gpt-6.3-astra -> glm-5.3, no floor.
           // Capped at 242688 (226304 in + 16384 out), not the 1M of the standalone GLM aliases, so long sessions compact instead of leaning on GLM quota.
           {
             "name": "reasoning-pool",
