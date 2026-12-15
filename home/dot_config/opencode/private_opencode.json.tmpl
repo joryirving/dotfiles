@@ -4,7 +4,7 @@
   , "tool_output": { "max_lines": 800, "max_bytes": 16384 }
 {{- if .personal }}
   , "plugins": [
-    { "package": "@eleboucher/opencode-memini-v2@0.7.45", "options": { "base_url": "https://memini.jory.dev", "namespace": "opencode" } }
+    { "package": "@eleboucher/opencode-memini-v2@0.7.46", "options": { "base_url": "https://memini.jory.dev", "namespace": "opencode" } }
   ]
 {{- $splash := and (eq .chezmoi.os "darwin") (lookPath "splash-m1") }}
   , "enabled_providers": ["litellm-anthropic", "litellm"{{ if $splash }}, "splash"{{ end }}]
