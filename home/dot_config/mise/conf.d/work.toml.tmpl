@@ -1,0 +1,7 @@
+{{- /* Work-only mise tools from dotfiles-work. Empty (so not written) on personal
+       machines, or while the work submodule pin predates mise.toml. */ -}}
+{{- if not .personal }}
+{{-   if stat (joinPath .chezmoi.sourceDir ".chezmoitemplates/work/mise.toml") }}
+{{-     includeTemplate "work/mise.toml" . }}
+{{-   end }}
+{{- end -}}
