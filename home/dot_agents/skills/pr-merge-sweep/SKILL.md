@@ -10,9 +10,11 @@ Use only on explicit request. A merge sweep authorizes the stale-base bypass bel
 
 ## Audit each PR
 
+When a version bump and a digest refresh update the same dependency, audit the version bump first. After each merge, audit the next PR against the new base. Skip a digest refresh if it conflicts or would replace the newer version. Allow a bounded refresh if GitHub is still computing mergeability. Continue with unrelated PRs.
+
 1. Read fresh state, head and base SHAs, and mergeability. Make sure the PR is open and still matches the selector. Skip drafts, conflicts, and unknown mergeability. Always skip release cuts, including `release-please` PRs. Look for release bot identities, `release-please--` branches, `autorelease:` labels, and release metadata changes. Skip uncertain release candidates.
-2. Leave PRs with existing auto-merge or a queue entry to GitHub. Report that automation is already active and that this sweep does not control its decision. Do not disable, enable, or restore auto-merge.
-3. Require a trusted approval on the exact head. Use the reviewer named in the request or configured on the trusted base. Otherwise require a non-author human collaborator with write access. PR-Reviewer-Action can be the sole reviewer when trusted. Use its published verdict as described in [review evidence](references/audit.md).
+2. Audit PRs with existing auto-merge like any other PR. If eligible, merge them directly or use the stale-base bypass. If automation merges first, report that separately. Leave queued PRs in the queue. Do not change auto-merge settings or update a head that existing automation can merge before re-audit.
+3. Require a trusted approval on the exact head or the narrow dependency-update exception in [review evidence](references/audit.md). Use the reviewer named in the request or configured on the trusted base. Otherwise require a non-author human collaborator with write access. PR-Reviewer-Action can be the sole reviewer when trusted.
 4. Require passing CI for the exact head. Use the PR check rollup and GitHub's required checks. Do not count missing expected checks, pending runs, failures, or cancellations as passing. Accept skipped or neutral jobs only when the repository treats them as acceptable. Block on changes requested or unresolved review findings.
 5. If evidence is pending, wait up to ten minutes per PR, then report the remaining blocker. Re-read after changes. If another actor changes the head, audit it from the start before any action.
 
