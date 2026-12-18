@@ -1,0 +1,5 @@
+interface:
+  display_name: "PR Merge Sweep"
+  short_description: "Audit and merge eligible open pull requests"
+policy:
+  allow_implicit_invocation: false
