@@ -25,13 +25,12 @@ mutation($id: ID!, $head: GitObjectID!, $method: PullRequestBranchUpdateMethod!)
 
 Use `REBASE` or `MERGE` for `$update_method`. If the mutation or expected-head guard is unavailable, rejected, or returns errors, stop for that PR. Do not substitute an unguarded command. After a successful update, require fresh checks and review on the new head. If either is missing, leave the PR open without enabling auto-merge.
 
-## Explicit stale-base bypass
+## Stale-base bypass
 
 Use `gh pr merge` with `--admin` and `--match-head-commit` only after all of these checks pass:
 
-1. The user explicitly authorizes the stale-base exception for the resolved scope. General merge authorization does not include admin bypass.
-2. The active rulesets and classic protection show that freshness is the only unmet requirement. Check actual bypass permission. If rules or their satisfaction are unclear, skip. Never bypass a merge queue or another protection under this exception.
-3. Compare base changes since the merge base with the PR against the current base. Explain why the base changes do not affect the PR's behavior or the validity of its CI and review. Consider shared dependencies, interfaces, build and test inputs, and deployment configuration. Disjoint paths alone are insufficient. If you cannot establish independence, use a guarded update instead.
-4. Re-read the base, head, reviews, checks, and effective rules immediately before the call. If anything changed, stop and re-audit. The head guard protects only the head. An admin merge can waive all unmet protections, and this check cannot prevent a concurrent change to the base, reviews, or rules. Use this path only if the user accepts that limitation as part of the exception.
+1. Require approval and green CI on the exact head. Confirm that freshness is the only unmet requirement under active rulesets and classic protection. Confirm that the account can bypass it. Do not use admin merge for a required queue, another blocker, or unclear rules.
+2. Inspect the intervening base changes and their effect on the PR. Consider shared dependencies, interfaces, build and test inputs, and deployment configuration. Separate file paths alone do not establish independence. If the changes affect the PR or its review or CI evidence, or if the impact is unclear, use a guarded update.
+3. Re-read the base, head, reviews, checks, and effective rules immediately before the call. If anything changed, re-audit. The head guard does not lock the base, reviews, or rules.
 
 Record the bypassed rule, audited head and base, and the evidence that the changes are independent.
