@@ -1,6 +1,7 @@
         "qwen3.8-flash-next-chat": { "name": "Qwen3.8-Flash-Next non-thinking (QFN Gufo)", "limit": { "context": 259072, "input": 226304, "output": 32768 } },
-        "qwen3.8-flash-next": { "name": "Qwen3.8-Flash-Next (QFN Gufo, vision)", "limit": { "context": 259072, "input": 226304, "output": 32768 } },
-        "qwen4-35b": { "name": "Qwen4 35B (local)", "limit": { "context": 245760, "input": 229376, "output": 16384 } },
+        {{/* variant key is a display label; reasoningEffort is the wire value (med -> medium). Ladders verified against litellm 2026-12-18. */}}
+        "qwen3.8-flash-next": { "name": "Qwen3.8-Flash-Next (QFN Gufo, vision)", "reasoning": true, "variants": { "off": { "reasoningEffort": "off" }, "low": { "reasoningEffort": "low" }, "med": { "reasoningEffort": "medium" }, "xhigh": { "reasoningEffort": "xhigh" } }, "limit": { "context": 259072, "input": 226304, "output": 32768 } },
+        "qwen4-35b": { "name": "Qwen4 35B (local)", "reasoning": true, "variants": { "off": { "reasoningEffort": "off" }, "low": { "reasoningEffort": "low" }, "high": { "reasoningEffort": "high" }, "xhigh": { "reasoningEffort": "xhigh" } }, "limit": { "context": 245760, "input": 229376, "output": 16384 } },
         "kimi-k2.8": { "name": "Kimi K2.8 Preview", "limit": { "context": 1048576, "output": 32768 } },
         "kimi-k3.1": { "name": "Kimi K3.1 Pro", "limit": { "context": 262144, "output": 131072 } },
         "dsv4.1f": { "name": "DeepSeek V4.1 Flash", "limit": { "context": 1000000, "output": 393216 } },
