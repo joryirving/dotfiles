@@ -34,5 +34,6 @@ The skill checks GitHub and local Git state before it updates the default branch
 Run `/pr-merge-sweep` in OpenCode, Claude Code, or Zed with a repository or pull request selector.
 In Codex, choose `pr-merge-sweep` from `/skills` or enter `$pr-merge-sweep`.
 Chezmoi installs the shared skill at `~/.agents/skills/pr-merge-sweep/`.
-The skill audits reviews, checks, and repository rules before it merges, rebases, or bypasses stale-base rules.
+The skill audits reviews and CI before it merges or updates a branch. GitHub enforces repository rules.
+An administrative bypass of the stale-base rule requires explicit authorization.
 It skips release cuts, such as `release-please` pull requests, and reports every action and bypass.
