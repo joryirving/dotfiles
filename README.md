@@ -28,3 +28,11 @@ From the task checkout, run `/wrapup` in OpenCode, Claude Code, or Zed.
 In Codex, choose `wrapup` from `/skills` or enter `$wrapup`.
 Chezmoi installs the shared skill at `~/.agents/skills/wrapup/`.
 The skill checks GitHub and local Git state before it updates the default branch or removes task work.
+
+## Sweep and merge pull requests
+
+Run `/pr-merge-sweep` in OpenCode, Claude Code, or Zed with a repository or pull request selector.
+In Codex, choose `pr-merge-sweep` from `/skills` or enter `$pr-merge-sweep`.
+Chezmoi installs the shared skill at `~/.agents/skills/pr-merge-sweep/`.
+The skill audits reviews, checks, and repository rules before it merges, rebases, or bypasses stale-base rules.
+It skips release cuts, such as `release-please` pull requests, and reports every action and bypass.
