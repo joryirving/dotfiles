@@ -29,8 +29,8 @@ Use `REBASE` or `MERGE` for `$update_method`. If the mutation or expected-head g
 
 Use `gh pr merge` with `--admin` and `--match-head-commit` only after all of these checks pass:
 
-1. Require approval and green CI on the exact head. Confirm that freshness is the only unmet requirement under active rulesets and classic protection. Confirm that the account can bypass it. Do not use admin merge for a required queue, another blocker, or unclear rules.
+1. Require the sweep's review gate and green CI on the exact head. Confirm that freshness is the only unmet requirement under active rulesets and classic protection. Confirm that the account can bypass it. Do not use admin merge for a required queue, another blocker, or unclear rules.
 2. Inspect the intervening base changes and their effect on the PR. Consider shared dependencies, interfaces, build and test inputs, and deployment configuration. Separate file paths alone do not establish independence. If the changes affect the PR or its review or CI evidence, or if the impact is unclear, use a guarded update.
 3. Re-read the base, head, reviews, checks, and effective rules immediately before the call. If anything changed, re-audit. The head guard does not lock the base, reviews, or rules.
 
-Record the bypassed rule, audited head and base, and the evidence that the changes are independent.
+For chart or image updates, check whether the changes affect the same deployed component or share configuration or test inputs. Independent updates can pass this check. Record the bypassed rule, audited head and base, and why the changes are independent.
