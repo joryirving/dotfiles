@@ -1,6 +1,6 @@
-        "qwen3.8-flash-next-chat": { "name": "Qwen3.8-Flash-Next non-thinking (QFN Gufo)", "limit": { "context": 259072, "input": 226304, "output": 32768 } },
+        "qwen3.8-flash-next-chat": { "name": "NemoChonk Nano (low effort, Skirk)", "limit": { "context": 259072, "input": 226304, "output": 32768 } },
         {{/* variant key is a display label; reasoningEffort is the wire value (med -> medium). Ladders verified against litellm 2026-12-18. */}}
-        "qwen3.8-flash-next": { "name": "Qwen3.8-Flash-Next (QFN Gufo, vision)", "reasoning": true, "variants": { "off": { "reasoningEffort": "off" }, "low": { "reasoningEffort": "low" }, "med": { "reasoningEffort": "medium" }, "xhigh": { "reasoningEffort": "xhigh" } }, "limit": { "context": 259072, "input": 226304, "output": 32768 } },
+        "qwen3.8-flash-next": { "name": "NemoChonk Nano (Skirk, vision)", "reasoning": true, "variants": { "low": { "reasoningEffort": "low" }, "high": { "reasoningEffort": "high" }, "max": { "reasoningEffort": "max" } }, "limit": { "context": 259072, "input": 226304, "output": 32768 } },
         "qwen4-35b": { "name": "Qwen4 35B (local)", "reasoning": true, "variants": { "off": { "reasoningEffort": "off" }, "low": { "reasoningEffort": "low" }, "high": { "reasoningEffort": "high" }, "xhigh": { "reasoningEffort": "xhigh" } }, "limit": { "context": 245760, "input": 229376, "output": 16384 } },
         "kimi-k2.8": { "name": "Kimi K2.8 Preview", "limit": { "context": 1048576, "output": 32768 } },
         "kimi-k3.1": { "name": "Kimi K3.1 Pro", "limit": { "context": 262144, "output": 131072 } },
@@ -11,5 +11,5 @@
         "reasoning-pool": { "name": "Reasoning Pool", "limit": { "context": 242688, "input": 226304, "output": 16384 } },
         "frontier-pool": { "name": "Frontier Pool", "limit": { "context": 272000, "output": 16384 } },
         "free-pool": { "name": "Free Pool (public work only)", "limit": { "context": 200000, "output": 16384 } },
-        {{/* QFN and Qwen4 are local fallbacks. Keep every pool context window at or below its 245760 ceiling. */}}
+        {{/* NemoChonk and Qwen4 are local fallbacks. Keep every pool context window at or below its 245760 ceiling. */}}
         "implementation-pool": { "name": "Implementation Pool", "limit": { "context": 245760, "input": 229376, "output": 16384 } }
