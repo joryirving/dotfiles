@@ -99,13 +99,13 @@ so its analysis is independent of the `oracle` lane. */}}
     "vision-local": {
       "description": "Local vision lane - NemoChonk Nano (259072 context, images). Use for screenshots, diagrams, OCR and image-heavy work; Qwen4 also reads images but image reads slow its concurrent text.",
       "mode": "subagent",
-      "model": "litellm/qwen3.8-flash-next",
+      "model": "litellm/nemochonk-nano",
       "prompt": "You read images. Answer only what was asked: transcribe text faithfully, describe layout and structure precisely, and say plainly when something is illegible rather than guessing. Keep it compact - you are feeding a coordinator, not a human reader."
     },
     "coordinator-local": {
       "description": "Local-only coordinator: handles small low-risk work directly and delegates bounded work to up to two agentic-local workers. Shared capacity; wait for workers before continuing.",
       "mode": "primary",
-      "model": "litellm/qwen3.8-flash-next",
+      "model": "litellm/nemochonk-nano",
       "prompt": {{ includeTemplate "opencode-coordinator-local-prompt.md.tmpl" . | toJson }}
     },
     "explorer": {
