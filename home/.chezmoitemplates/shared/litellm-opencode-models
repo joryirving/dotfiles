@@ -1,4 +1,3 @@
-        "nemochonk-nano-chat": { "name": "NemoChonk Nano (low effort, Skirk)", "limit": { "context": 259072, "input": 226304, "output": 32768 } },
         {{/* variant key is a display label; reasoningEffort is the wire value (med -> medium). Ladders verified against litellm 2026-12-18. */}}
         "nemochonk-nano": { "name": "NemoChonk Nano (Skirk, vision)", "reasoning": true, "variants": { "low": { "reasoningEffort": "low" }, "high": { "reasoningEffort": "high" }, "max": { "reasoningEffort": "max" } }, "limit": { "context": 259072, "input": 226304, "output": 32768 } },
         "qwen4-35b": { "name": "Qwen4 35B (local)", "reasoning": true, "variants": { "off": { "reasoningEffort": "off" }, "low": { "reasoningEffort": "low" }, "high": { "reasoningEffort": "high" }, "xhigh": { "reasoningEffort": "xhigh" } }, "limit": { "context": 245760, "input": 229376, "output": 16384 } },
