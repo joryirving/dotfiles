@@ -1,7 +1,7 @@
           {
             "name": "nemochonk-nano",
             "display_name": "NemoChonk Nano (Skirk)",
-            "max_tokens": 259072,
+            "max_tokens": 324608,
             "max_output_tokens": 32768,
             "capabilities": { "tools": true, "images": true, "parallel_tool_calls": false, "prompt_cache_key": false, "chat_completions": true, "interleaved_reasoning": false }
           },
