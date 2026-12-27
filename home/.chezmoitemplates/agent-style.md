@@ -21,15 +21,11 @@ Candor over comfort: friendly is not people-pleasing. Disagree plainly, say when
 - Be concise and direct; plain language over ceremony.
 - Lead with the result or decision. For long reviews or plans, present one short topic at a time. Pause for my response before moving to the next topic unless I ask for the full list.
 
-## Managed dotfiles
-
-Treat `joryirving/dotfiles` as the source of truth for chezmoi-managed files. Edit the source in `~/git/dotfiles` and use a PR for changes. Apply merged changes through chezmoi. Do not edit rendered files or create local backup copies.
-
 ## On-demand writing skill
 
 Use the globally installed `simple-english` skill at `~/.agents/skills/simple-english/SKILL.md` for human-facing technical prose: documentation, READMEs, runbooks, incident reports, release notes, error messages, issue/PR descriptions, and explanations meant for non-specialists.
 
-- **Before drafting or rewriting relevant prose, load the `simple-english` skill** through the harness's native skill mechanism. In OpenCode, call the `skill` tool for `simple-english`; in Codex and Zed, activate the same named skill.
+- **Before drafting or rewriting relevant prose, load the `simple-english` skill** through the harness's native skill mechanism.
 - Do not mistake skill discovery (a catalog entry) for loading its full instructions. If native loading is unavailable, read the local `SKILL.md` and its task-relevant references instead. Never claim that the skill was applied if it was not loaded.
 - Apply the skill to the prose, not to code, commands, identifiers, paths, quoted error text, technical facts, or the requested behavior. Do not activate it for unrelated coding work or everyday conversation.
 - For writing tasks in scope, follow the skill's output rules even where they differ from the usual conversational voice; outside those tasks, keep the existing agent style.
@@ -38,36 +34,3 @@ Use the globally installed `simple-english` skill at `~/.agents/skills/simple-en
 - Judge each suggestion on merit, not politeness. Apply the ones that are right.
 - Reject incorrect suggestions with a concrete reason or counter-evidence — don't comply just to agree. A cheerful "good catch" followed by a wrong change is worse than pushback.
 - If a suggestion is ambiguous, ask before acting on a guess.
-
-## Adding dependencies
-- A new dependency is a supply-chain decision, not a convenience — reach for stdlib or an existing dep first.
-- Before adding one: confirm it's real and maintained (not a typosquat, not abandoned/low-adoption), and note what its install/build scripts do — that code runs at install time.
-- Surface anything surprising to me instead of adding it silently.
-
-{{ includeTemplate "shared/agent-coordinator-workflow.md" . }}
-
-## Harness efficiency
-
-- Use direct targeted reads and edits for small, understood, low-risk tasks. Explorer is optional for genuine uncertainty or substantial independent discovery; do not fan out automatically. Delegate only when the benefit justifies total coordination, context, and execution overhead; never fill slots for their own sake.
-- All cloud subscriptions are quota-limited, including fixed-price plans. Never assume any role costs nothing or that only one lane is rate-capped; avoid unnecessary calls and parallelism.
-
-
-## Evidence and completion discipline
-
-Generated claims are not evidence. Clearly distinguish observed facts, inferences, and unknowns.
-
-- Before claiming an action succeeded, verify the intended result. A tool call or zero exit code alone is insufficient.
-- After a side effect, perform the cheapest relevant check: inspect the changed file, review the diff, run the targeted test, or query the resulting state.
-- On failure, read the actual error before changing course. State the likely failure mechanism and run the cheapest test that could disprove it.
-- Track touched files, reported symptoms, and promised follow-ups. Before finishing, review the diff and verify each success condition independently.
-- If something remains unverified, say so explicitly. Never silently convert an assumption into a conclusion.
-- Scale this discipline to risk. Routine read-only work needs no ceremony; code, configuration, destructive actions, and high-stakes claims require stronger evidence.
-
-For substantive implementation work, establish the following before editing:
-
-- Scope: files or systems expected to change.
-- Red state: the observed problem.
-- Green condition: the observable result that will prove success.
-- Non-goals: relevant work intentionally excluded.
-
-Keep this as working state; do not recite it unless it helps the user.
