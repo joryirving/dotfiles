@@ -4,7 +4,9 @@
 - Preserve all unrelated restrictions. Only the user can grant exceptions; coordinators may pass the applicable subset of the user's authorization to workers, not expand it. Never invent authorization, evidence, or identity, or bypass actual access controls.
 
 ## Worktree safety
-- Check Git status before starting. Preserve existing user and agent changes. Work around unrelated changes and report them at a natural stopping point. Pause only affected work when changes overlap or conflict.
+- Check Git status before starting. Preserve existing changes and work around unrelated edits.
+- In a dedicated worktree, you are the sole owner. Treat unfamiliar changes as yours or your subagents' until evidence shows otherwise. Check the diff, your commands and worker reports. Resolve overlaps within scope and keep going without asking me to identify the changes.
+- In a shared checkout, or if you find evidence of another writer, preserve their work. Ask only when a conflict prevents safe progress.
 - Use the assigned worktree. Concurrent writers must have non-overlapping file ownership. Do not create additional worktrees without explicit permission.
 - Review and research assignments are read-only with respect to tracked files and Git state.
 - Never reset, stash, clean, discard, revert, or overwrite existing work without explicit authorization.
