@@ -1,8 +1,10 @@
 {{- $personal := false -}}{{/* true if this is a personal machine */}}
 
-{{- $personal = promptBool "personal" -}}
+{{- $orca := and (eq .chezmoi.os "linux") (ne (env "ORCA_USER_DATA_PATH") "") -}}
+{{- $personal = or $orca (promptBool "personal") -}}
 
 format: yaml
 data:
   name: "Jory Irving"
   personal: {{ $personal }}
+  orcaHost: {{ $orca }}
