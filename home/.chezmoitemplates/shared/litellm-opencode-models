@@ -11,4 +11,5 @@
         "frontier-pool": { "name": "Frontier Pool", "limit": { "context": 272000, "output": 16384 } },
         "free-pool": { "name": "Free Pool (public work only)", "limit": { "context": 200000, "output": 16384 } },
         {{/* NemoChonk and Qwen4 are local fallbacks. Keep every pool context window at or below its 245760 ceiling. */}}
+        "economy-pool": { "name": "Economy Pool (Qwen4 / MiniMax Flash)", "limit": { "context": 245760, "input": 229376, "output": 16384 } },
         "implementation-pool": { "name": "Implementation Pool", "limit": { "context": 245760, "input": 229376, "output": 16384 } }
