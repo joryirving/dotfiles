@@ -1,0 +1,11 @@
+{{- if and .personal (eq .chezmoi.os "darwin") -}}
+function codex --description 'Start Codex with ToolHive access'
+    if not set -q TOOLHIVE_API_KEY[1]
+        set -fx TOOLHIVE_API_KEY (command op read 'op://Kubernetes/toolhive/TOOLHIVE_MACBOOK_API_KEY')
+        if not set -q TOOLHIVE_API_KEY[1]
+            echo 'Starting Codex without ToolHive access.' >&2
+        end
+    end
+    command codex $argv
+end
+{{ end -}}
