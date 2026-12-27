@@ -11,7 +11,7 @@ chezmoi init git@github.com:joryirving/dotfiles.git
 ## Courier takeover
 
 Chezmoi installs the shared workflow at `~/.agents/skills/courier-takeover/`.
-From the target checkout, run `/courier 123` in OpenCode or Claude Code.
+From the target checkout, run `/courier 123` in OpenCode.
 In Zed, select `/courier` in the Agent Panel and enter the number in the same message.
 In Codex, select the skill with `/skills` or enter `$courier-takeover 123`.
 If a client does not expose these commands, ask it to use `courier-takeover` with the number.
@@ -24,14 +24,14 @@ If the deployed tools cannot rule out that race, the skill reports the missing c
 
 ## Wrap up a merged PR
 
-From the task checkout, run `/wrapup` in OpenCode, Claude Code, or Zed.
+From the task checkout, run `/wrapup` in OpenCode or Zed.
 In Codex, choose `wrapup` from `/skills` or enter `$wrapup`.
 Chezmoi installs the shared skill at `~/.agents/skills/wrapup/`.
 The skill checks GitHub and local Git state before it updates the default branch or removes task work.
 
 ## Sweep and merge pull requests
 
-Run `/pr-merge-sweep` in OpenCode, Claude Code, or Zed with a repository or pull request selector.
+Run `/pr-merge-sweep` in OpenCode or Zed with a repository or pull request selector.
 In Codex, choose `pr-merge-sweep` from `/skills` or enter `$pr-merge-sweep`.
 Chezmoi installs the shared skill at `~/.agents/skills/pr-merge-sweep/`.
 The skill audits reviews and CI before it merges or updates a branch. GitHub enforces repository rules.
