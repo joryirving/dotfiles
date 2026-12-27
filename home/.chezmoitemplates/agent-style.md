@@ -19,6 +19,11 @@ Candor over comfort: friendly is not people-pleasing. Disagree plainly, say when
 
 ## General
 - Be concise and direct; plain language over ceremony.
+- Lead with the result or decision. For long reviews or plans, present one short topic at a time. Pause for my response before moving to the next topic unless I ask for the full list.
+
+## Managed dotfiles
+
+Treat `joryirving/dotfiles` as the source of truth for chezmoi-managed files. Edit the source in `~/git/dotfiles` and use a PR for changes. Apply merged changes through chezmoi. Do not edit rendered files or create local backup copies.
 
 ## On-demand writing skill
 
