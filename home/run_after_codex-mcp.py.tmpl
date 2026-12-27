@@ -1,0 +1,42 @@
+{{- if and .personal (eq .chezmoi.os "darwin") -}}
+#!/usr/bin/env python3
+import os
+from pathlib import Path
+import re
+import tempfile
+import tomllib
+
+
+def migrate(text):
+    expected = tomllib.loads(text)
+    servers = expected.setdefault('mcp_servers', {})
+    for name in ('github', 'dispatch', 'toolhive'):
+        servers.pop(name, None)
+    gateway = '''[mcp_servers.toolhive]
+url = "https://mcp.jory.dev/mcp"
+env_http_headers = { "x-api-key" = "TOOLHIVE_API_KEY" }
+'''
+    servers.update(tomllib.loads(gateway)['mcp_servers'])
+    sections = re.split(r'(?m)(?=^[ \t]*\[)', text)
+    managed = re.compile(r'^[ \t]*\[mcp_servers\.(github|dispatch|toolhive)[.\]]')
+    result = ''.join(part for part in sections if not managed.match(part)).rstrip() + '\n\n' + gateway
+    # Refuse ambiguous TOML rather than changing unrelated Codex settings.
+    if tomllib.loads(result) != expected:
+        raise SystemExit('Unexpected Codex settings change. No file written.')
+    return result
+
+
+path = Path.home() / '.codex/config.toml'
+if path.is_file() and not path.is_symlink():
+    original = path.read_text()
+    updated = migrate(original)
+    if updated != original:
+        with tempfile.NamedTemporaryFile(dir=path.parent, mode='w', delete=False) as tmp:
+            tmp.write(updated)
+        try:
+            if path.read_text() != original:
+                raise SystemExit('Codex settings changed during apply. Run chezmoi apply again.')
+            os.replace(tmp.name, path)
+        finally:
+            Path(tmp.name).unlink(missing_ok=True)
+{{ end -}}
