@@ -9,33 +9,26 @@
 {{- $splash := and (eq .chezmoi.os "darwin") (lookPath "splash-m1") }}
   , "enabled_providers": ["litellm-anthropic", "litellm"{{ if $splash }}, "splash"{{ end }}]
   , "model": "litellm-anthropic/MiniMax-M3.1-Flash"
-  , "provider": {
-    {{- if $splash }}
+  {{- if $splash }}
+  , "providers": {
     "splash": {
-      "npm": "@ai-sdk/openai-compatible",
-      "name": "Splash (local Qwen4-35B-A3B)",
-      "options": {
+      "package": "@opencode/ai/providers/openai-compatible",
+      "name": "Splash (local)",
+      "settings": {
         "baseURL": "http://127.0.0.1:8000/v1",
         "apiKey": "local"
       },
       "models": {
-        "qwen4-35b-a3b": {
-          "name": "Qwen4-35B-A3B (Splash, local)",
-          "reasoning": true,
-          "attachment": false,
-          "modalities": { "input": ["text"], "output": ["text"] },
-          "variants": {
-            "none": { "reasoningEffort": "none" },
-            "low": { "reasoningEffort": "low" },
-            "medium": { "reasoningEffort": "medium" },
-            "high": { "reasoningEffort": "high" },
-            "xhigh": { "reasoningEffort": "xhigh" }
-          },
+        "loaded": {
+          {{/* Splash resolves an empty API model ID to the currently loaded model. */}}
+          "modelID": "",
           "limit": { "context": 32768, "input": 24576, "output": 8192 }
         }
       }
-    },
-    {{- end }}
+    }
+  }
+  {{- end }}
+  , "provider": {
 {{ template "shared/litellm-opencode-anthropic" . }},
     "litellm": {
       "npm": "@ai-sdk/openai-compatible",
@@ -90,6 +83,14 @@
 assume any role costs nothing or that only oracle is rate-capped. Local lanes
 share capacity, so account for contention. Coordinator stays on reasoning-pool
 so its analysis is independent of the `oracle` lane. */}}
+    {{- if $splash }}
+    "splash": {
+      "description": "Local recovery using the model loaded in Splash.",
+      "mode": "primary",
+      "model": "splash/loaded",
+      "prompt": "Use local tools directly. Do not delegate or rely on remote MCP servers. Start with read-only diagnostics."
+    },
+    {{- end }}
     "coordinator": {
       "description": "Reasoning coordinator — handles small low-risk work directly and delegates selectively to role subagents",
       "mode": "primary",
