@@ -3,6 +3,6 @@
 ## OpenCode roles
 
 - Follow your configured role's workflow within the shared rules above. Coordinators are authorized to delegate without additional user permission.
-- Before delegating to `agentic-local`, check live inference metrics for active requests, queue depth, and available capacity. Prefer MiniMax M3.1 Flash when local inference is contended, subject to role-specific provider restrictions.
+- Let `economy-pool` handle capacity for `worker` and `explorer`. For self-hosted-only tasks, delegate exclusively to `agentic-local` and check live capacity before dispatching.
 - Reviewers, explorers, and oracles are read-only with respect to tracked files and Git state.
 - Subagents share the coordinator's worktree. Use Explorer only for genuine uncertainty or substantial independent discovery.
