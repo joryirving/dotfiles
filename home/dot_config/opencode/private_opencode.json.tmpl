@@ -62,15 +62,6 @@
       "headers": {
         "x-api-key": "{{ onepasswordRead "op://Kubernetes/toolhive/TOOLHIVE_MACBOOK_API_KEY" }}"
       }
-    },
-    "dispatch": {
-      "type": "local",
-      "command": ["npx", "tsx", "{{ .chezmoi.homeDir }}/git/dispatch/src/mcp/server.ts"],
-      "enabled": true,
-      "environment": {
-        "DISPATCH_URL": "https://dispatch.jory.dev",
-        "DISPATCH_AGENT_TOKEN": "{{ onepasswordRead "op://Kubernetes/dispatch/DISPATCH_AGENT_TOKEN" }}"
-      }
     }
   }
   , "agent": {
