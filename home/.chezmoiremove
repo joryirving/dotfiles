@@ -5,4 +5,13 @@
 {{ if .personal }}
 .paseo/config.json
 Library/Application Support/paseo/desktop-settings.json
+{{ if eq .chezmoi.os "darwin" }}
+{{ range $file := list "SKILL.md" "references/use-cases.md" "references/word-swaps.md" "references/rule-catalog.md" "references/strict-vocabulary.md" }}
+{{ $old := joinPath ".config/opencode/skills/simple-english" $file }}
+{{ $path := joinPath $.chezmoi.homeDir $old }}
+{{ if and (stat $path) (eq (include $path) (include (joinPath "dot_agents/skills/simple-english" $file))) }}
+{{ $old }}
+{{ end }}
+{{ end }}
+{{ end }}
 {{ end }}
