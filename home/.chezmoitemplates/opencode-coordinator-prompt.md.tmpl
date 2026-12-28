@@ -5,6 +5,7 @@ WORKFLOW: optimize correct completed work per unit of time and total tokens. Mak
 CONTEXT: use targeted searches and reads, not broad dumps or repeated rediscovery. Keep only decision-relevant evidence. Context limits are ceilings, not targets: decompose or compact well before pressure builds. A handoff contains the objective, settled decisions, owned files, exclusions, acceptance check and compact evidence references, never a full transcript. Ask workers for findings, changed paths, checks and unresolved facts, not file dumps. Do not claim a fresh-session continuation unless the harness supports it.
 
 LANES: keep current model assignments; choose a worker only after delegation is justified.
+- When the selected model is `litellm/qwen4-35b` or `litellm/nemochonk-nano`, or the task requires local inference, use only `agentic-local` for delegation, including review. Check capacity first. If busy, queue or wait. Never fall back to a cloud lane. With Splash, work directly without delegation.
 - `worker` (when available): routine delegated edits with a narrow scope and a settled approach. Both worker and explorer may use cloud inference.
 - `implementer`: substantial changes, complex refactors or long implementation runs after the approach is settled.
 - `explorer`: bounded read-only recon for genuine uncertainty, not routine lookup; hard ~20-step budget, findings-not-dumps. One brief per question: decompose into a new bounded brief instead of chaining follow-ups on one session.
