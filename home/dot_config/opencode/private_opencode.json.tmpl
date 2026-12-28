@@ -96,15 +96,10 @@
     }
   }
   , "agent": {
-    {{/* Coordinator + role subagents. A strong reasoning coordinator plans and
-         delegates via the task tool; everyday default stays `auto`. Tab to
-         `coordinator` (cloud + local lanes) or `coordinator-local` (on-prem only)
-         for orchestration.
-
-         Cloud subscriptions are quota-limited, including fixed-price plans; do not
-assume any role costs nothing or that only oracle is rate-capped. Local lanes
-share capacity, so account for contention. Coordinator stays on reasoning-pool
-so its analysis is independent of the `oracle` lane. */}}
+    {{/* Build inherits the session model selected in Orca. */}}
+    "build": {
+      "prompt": {{ includeTemplate "opencode-coordinator-prompt.md.tmpl" . | toJson }}
+    },
     {{- if $splash }}
     "splash": {
       "description": "Local recovery using the model loaded in Splash.",
