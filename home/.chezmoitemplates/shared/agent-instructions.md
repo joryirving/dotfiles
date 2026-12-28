@@ -8,6 +8,8 @@ Use ToolHive GitHub MCP as `itsmiso-ai` for GitHub operations. Confirm the accou
 ## GitHub identity
 
 Use native Git and `gh` as `joryirving` on this Mac. If the personal account is unavailable, ask instead of switching to ToolHive GitHub MCP.
+
+Sign commits by default. If signing fails because 1Password is locked, retry only that commit with `git commit --no-gpg-sign` and report the unsigned commit. For other or unclear signing errors, stop and ask. Never disable signing in repository or global Git settings.
 {{ end }}
 
 ## ToolHive and Dispatch
