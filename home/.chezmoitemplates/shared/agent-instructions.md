@@ -1,5 +1,14 @@
 {{ includeTemplate "shared/agent-operating-policy.md" . }}
 {{ includeTemplate "shared/agent-workflow.md" . }}
+{{ if index . "orcaHost" }}
+## GitHub identity
+
+Use ToolHive GitHub MCP as `itsmiso-ai` for GitHub operations. Confirm the account with `github_get_me` before the first write. Use native Git for local worktree operations. Before a local commit or native push, confirm that the author or push credentials, respectively, belong to `itsmiso-ai`. If you cannot confirm the identity, stop and ask. Never fall back to personal credentials.
+{{ else if and .personal (eq .chezmoi.os "darwin") }}
+## GitHub identity
+
+Use native Git and `gh` as `joryirving` on this Mac. If the personal account is unavailable, ask instead of switching to ToolHive GitHub MCP.
+{{ end }}
 
 ## ToolHive and Dispatch
 
