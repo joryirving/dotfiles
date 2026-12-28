@@ -1,3 +1,11 @@
+{{- if index . "orcaHost" -}}
+[user]
+  name = itsmiso-ai
+  email = miso@jory.dev
+[credential "https://github.com"]
+  username = itsmiso-ai
+  helper = "!f() { if [ \"$1\" = get ] && [ -n \"$GH_TOKEN\" ]; then printf 'password=%s\\n' \"$GH_TOKEN\"; fi; }; f"
+{{- else -}}
 [user]
   name = Jory Irving
 {{- if .personal }}
@@ -50,3 +58,4 @@
   pushInsteadOf = https://github.com/
 [push]
   autoSetupRemote = true
+{{- end }}

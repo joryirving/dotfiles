@@ -1,5 +1,6 @@
 {{ if index . "orcaHost" }}
 **
+!.gitconfig
 !.agents
 !.agents/skills
 !.agents/skills/**
