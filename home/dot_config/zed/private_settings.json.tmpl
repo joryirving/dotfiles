@@ -31,6 +31,9 @@
 {{- if .personal }}
   // ---- personal ----
   "context_servers": {
+    "kiwix": {
+      "url": "https://nas.jory.dev/kiwix/mcp",
+    },
     "mcp-server-context7": {
       "command": "npx",
       "args": ["-y", "@upstash/context7-mcp"],

@@ -10,16 +10,19 @@ import tomllib
 def migrate(text):
     expected = tomllib.loads(text)
     servers = expected.setdefault('mcp_servers', {})
-    for name in ('github', 'dispatch', 'toolhive'):
+    for name in ('github', 'dispatch', 'toolhive', 'kiwix'):
         servers.pop(name, None)
-    gateway = '''[mcp_servers.toolhive]
+    managed_servers = '''[mcp_servers.toolhive]
 url = "https://mcp.jory.dev/mcp"
 env_http_headers = { "x-api-key" = "TOOLHIVE_API_KEY" }
+
+[mcp_servers.kiwix]
+url = "https://nas.jory.dev/kiwix/mcp"
 '''
-    servers.update(tomllib.loads(gateway)['mcp_servers'])
+    servers.update(tomllib.loads(managed_servers)['mcp_servers'])
     sections = re.split(r'(?m)(?=^[ \t]*\[)', text)
-    managed = re.compile(r'^[ \t]*\[mcp_servers\.(github|dispatch|toolhive)[.\]]')
-    result = ''.join(part for part in sections if not managed.match(part)).rstrip() + '\n\n' + gateway
+    managed = re.compile(r'^[ \t]*\[mcp_servers\.(github|dispatch|toolhive|kiwix)[.\]]')
+    result = ''.join(part for part in sections if not managed.match(part)).rstrip() + '\n\n' + managed_servers
     # Refuse ambiguous TOML rather than changing unrelated Codex settings.
     if tomllib.loads(result) != expected:
         raise SystemExit('Unexpected Codex settings change. No file written.')
